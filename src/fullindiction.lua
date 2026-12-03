@@ -2156,7 +2156,26 @@ CREATE_DAYS_ENTRY {
 --##############   return table for user API   ##########################--
 --#######################################################################--
 
+local function to_year_number_in_fullindiction(year)
+  return (year - INDICTION_OFFSET + 1) % 532 + 1
+end
+
+local function find_date(year, property)
+  if not check_y(year) then
+    error"find_date function error: invalid year value"
+  end
+  if type(property)~='string' or days[property]==nil then
+    error"find_date function error: invalid property value"
+  end
+  return Date:new(year, days[property]["calc"](year)):md()
+end
+
 return {
-  INDICTION_LENGTH = INDICTION_LENGTH,
-  days             = days,
+  INDICTION_LENGTH                       = INDICTION_LENGTH,
+  is_leap_year                           = leap,
+  month_length                           = m_size,
+  easter_date                            = easter,
+  to_year_number_in_fullindiction        = to_year_number_in_fullindiction,
+  days                                   = days,
+  find_date                              = find_date,
 }
