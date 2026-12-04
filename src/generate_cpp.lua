@@ -222,13 +222,13 @@ constexpr void check_date(const int year_number_in_fullindiction, const MonthDay
   end
   local oct_str = {}
   local SizeOfDayProperty = 1
-  if #fi.days_first_keys > 255 then SizeOfDayProperty = 2 end
-  for p = 1, #fi.days_first_keys do -- save all calculations to bytes sequence
+  if #fi.days_first_keys_str > 255 then SizeOfDayProperty = 2 end
+  for p = 1, #fi.days_first_keys_str do -- save all calculations to bytes sequence
     for y = 1, fi.INDICTION_LENGTH do
       oct_str[#oct_str + 1] = '  "'
       oct_str[#oct_str + 1] = to_octets(p-1, SizeOfDayProperty) -- 1 or 2 bytes for DayProperty value as int
       oct_str[#oct_str + 1] = to_octets(y, 2)                   -- 2 bytes for year number in indiction range
-      local dates = { fi.days[fi.days_first_keys[p]].calc(y) }
+      local dates = { fi.days[fi.days_first_keys_str[p]].calc(y) }
       if dates[1]==0 then dates = {} end
       oct_str[#oct_str + 1] = to_octets(#dates//2)              -- 1 byte for count of dates
       for i=1, #dates, 2 do
@@ -244,7 +244,7 @@ class ARRAY_OF_DATES_BY_PROPERTY_AND_YEAR {
 ]])
   local buf = table.concat(oct_str)
   cpp_file:write(buf, '  , ', select(2, string.gsub(buf, '\\', '\\')), ');\n')
-  cpp_file:write('  constexpr static auto P_COUNT = ', #fi.days_first_keys, ' ;\n')
+  cpp_file:write('  constexpr static auto P_COUNT = ', #fi.days_first_keys_str, ' ;\n')
   cpp_file:write([[
   std::array< std::array< std::vector<uint8_t>, INDICTION_LENGTH >, P_COUNT > arr_ ;
 public:
@@ -295,8 +295,8 @@ public:
       oct_str[#oct_str + 1] = to_octets(month)                    -- 1 byte for month
       oct_str[#oct_str + 1] = to_octets(day)                      -- 1 byte for day
       oct_str[#oct_str + 1] = to_octets(#val)                     -- 1 byte for properties count
-      for i,v in ipairs(val) do
-        oct_str[#oct_str + 1] = to_octets(v-1, SizeOfDayProperty) -- 1 or 2 bytes for property as integer
+      for i,v in ipairs(val) do                                   -- 1 or 2 bytes for property as integer
+        oct_str[#oct_str + 1] = to_octets(fi.days_first_keys_int[v]-1, SizeOfDayProperty)
       end
       oct_str[#oct_str + 1] = '"\n'
     end

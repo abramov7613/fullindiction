@@ -153,7 +153,7 @@ function Date:ml() -- return current month length
   return m_size(self.month, self:l())
 end
 
-function Date:wd() -- return current weekday as 0=sun, 1=mon ...
+function Date:cjdn() -- return 'chronological julian day number'
   local fdiv = function(a,b)
     local x = 0
     if a<0 then x = b-1 end
@@ -165,8 +165,11 @@ function Date:wd() -- return current weekday as 0=sun, 1=mon ...
   local j1 = fdiv(1461 * (Y + c0), 4)
   local j2 = fdiv(153 * self.month - 1836 * c0 - 457, 5)
   local cjdn = j1 + j2 + self.day + 1721117
-  local result = (cjdn+1) % 7
-  return result
+  return cjdn
+end
+
+function Date:wd() -- return current weekday as 0=sun, 1=mon ...
+  return (self:cjdn() + 1) % 7
 end
 
 function Date:i(c) -- increment self
@@ -219,6 +222,18 @@ function Date:dtowd(weekday) -- change date to first weekday before current
     self:d()
   until false
   return self
+end
+
+function Date:weekdays_count_from_self_to(year, month, day, target_weekday)
+  local d = Date:new(year, month, day)
+  local days = self:cjdn() - d:cjdn()
+  local start_weekday = self:wd()
+  if days < 0 then
+    days = d:cjdn() - self:cjdn()
+    start_weekday = d:wd()
+  end
+  local offset = (target_weekday - start_weekday) % 7
+  return math.floor(days / 7) + (days % 7 > offset and 1 or 0)
 end
 
 --#######################################################################--
@@ -2168,7 +2183,7 @@ CREATE_DAYS_ENTRY {
 }
 
 --#######################################################################--
---##############   return table for user API   ##########################--
+--######################   user API functions   #########################--
 --#######################################################################--
 
 local function to_year_number_in_fullindiction(year)
@@ -2207,24 +2222,26 @@ local function find_all_dates(year, properties)
   return table.unpack(result)
 end
 
-local days_first_keys = {}
--- fill days_first_keys table
+local days_first_keys_str = {}
+local days_first_keys_int = {}
+-- fill days_first_keys_str & days_first_keys_int tables
 for k,v in iterator_by_firstkeys_of_days_table() do
-  days_first_keys[#days_first_keys+1] = k
+  days_first_keys_str[#days_first_keys_str+1] = k
+  days_first_keys_int[k] = #days_first_keys_str
 end
 
 local ymd = {}
 -- fill ymd table
 for y = 1, INDICTION_LENGTH do
-  for p = 1, #days_first_keys do
-    local dates = { days[days_first_keys[p]].calc(y) }
+  for p = 1, #days_first_keys_str do
+    local dates = { days[days_first_keys_str[p]].calc(y) }
     if dates[1]==0 then goto continue end
     for i=1, #dates, 2 do
       local m = dates[i]
       local d = dates[i+1]
       local key = string.format("%.3d%.2d%.2d", y, m, d)
       if ymd[key] == nil then ymd[key] = {} end
-      ymd[key][#ymd[key] + 1] = days_first_keys[p]
+      ymd[key][#ymd[key] + 1] = days_first_keys_str[p]
     end
     ::continue::
   end
@@ -2269,6 +2286,18 @@ local function apostol_fast_length(year)
   return (x2 - x1 - 57)
 end
 
+local function n_after_pentecost(year, month, day)
+  local d = Date:new(year, month, day)
+  local pentecost = GET_DATEOBJ(year, 'PENTECOST')
+  if d == pentecost then return 0 end
+  if d < pentecost then
+    local prev_year = year - 1
+    if prev_year < 1 then prev_year = INDICTION_LENGTH end
+    pentecost = GET_DATEOBJ(prev_year, 'PENTECOST')
+  end
+  return pentecost:weekdays_count_from_self_to(year, month, day, 1)
+end
+
 return {
 -- Constants
   INDICTION_LENGTH                       = INDICTION_LENGTH,
@@ -2283,10 +2312,12 @@ return {
   find_properties                        = find_properties,
   description                            = description,
   apostol_fast_length                    = apostol_fast_length,
+  n_after_pentecost                      = n_after_pentecost,
   iterator_by_firstkeys_of_days_table    = iterator_by_firstkeys_of_days_table,
 -- Tables
   days                                   = days,
-  days_first_keys                        = days_first_keys,
+  days_first_keys_str                    = days_first_keys_str,
+  days_first_keys_int                    = days_first_keys_int,
   ymd                                    = ymd,
-  Date = Date,
+
 }
