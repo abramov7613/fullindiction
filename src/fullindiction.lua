@@ -2172,7 +2172,7 @@ CREATE_DAYS_ENTRY {
 --#######################################################################--
 
 local function to_year_number_in_fullindiction(year)
-  return (year - INDICTION_OFFSET + 1) % 532 + 1
+  return (year - INDICTION_OFFSET - 1) % 532 + 1
 end
 
 local function find_date(year, property)
@@ -2186,8 +2186,13 @@ local function find_date(year, property)
 end
 
 local function is_date_of(year, month, day, property)
-  local m,d = find_date(year, property)
-  return m == month and d == day
+  local t = { find_date(year, property) }
+  for i=1, #t, 2 do
+    if t[i] == month and t[i+1] == day then
+      return true
+    end
+  end
+  return false
 end
 
 local function find_all_dates(year, properties)
@@ -2219,7 +2224,7 @@ for y = 1, INDICTION_LENGTH do
       local d = dates[i+1]
       local key = string.format("%.3d%.2d%.2d", y, m, d)
       if ymd[key] == nil then ymd[key] = {} end
-      ymd[key][#ymd[key] + 1] = p
+      ymd[key][#ymd[key] + 1] = days_first_keys[p]
     end
     ::continue::
   end
@@ -2244,7 +2249,7 @@ local function description(parameter)
   end
   for i,property in ipairs(t) do
     if days[property] ~= nil then
-      result = result .. days[property][desc] .. '. '
+      result = result .. days[property]['desc'] .. '. '
     end
   end
   return result
@@ -2283,4 +2288,5 @@ return {
   days                                   = days,
   days_first_keys                        = days_first_keys,
   ymd                                    = ymd,
+  Date = Date,
 }
