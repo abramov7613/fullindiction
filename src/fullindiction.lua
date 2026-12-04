@@ -2162,12 +2162,29 @@ end
 
 local function find_date(year, property)
   if not check_y(year) then
-    error"find_date function error: invalid year value"
+    error"find_date: invalid year value"
   end
   if type(property)~='string' or days[property]==nil then
-    error"find_date function error: invalid property value"
+    error"find_date: invalid property value"
   end
-  return Date:new(year, days[property]["calc"](year)):md()
+  return days[property]["calc"](year)
+end
+
+local function is_date_of(year, month, day, property)
+  local m,d = find_date(year, property)
+  return m == month and d == day
+end
+
+local function find_all_dates(year, properties)
+  if type(properties)~='table' or #properties < 1 then
+    error"find_all_dates: invalid properties value"
+  end
+  local result = {}
+  for i,property in ipairs(properties) do
+    local dd = { find_date(year, property) }
+    table.move(dd, 1, #dd, #result + 1, result)
+  end
+  return table.unpack(result)
 end
 
 return {
@@ -2178,4 +2195,6 @@ return {
   to_year_number_in_fullindiction        = to_year_number_in_fullindiction,
   days                                   = days,
   find_date                              = find_date,
+  is_date_of                             = is_date_of,
+  find_all_dates                         = find_all_dates,
 }
