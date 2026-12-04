@@ -269,6 +269,21 @@ local function GET_DATEOBJ(year, key)
   return Date:new(year, days[key]["calc"](year))
 end
 
+-- итератор по первичным ключам таблицы days
+local function iterator_by_firstkeys_of_days_table()
+  local a = {}
+  for n in pairs(days) do a[#a + 1] = n end
+  table.sort(a, function(x, y) return days[x].index < days[y].index end)
+  local i = 0
+  return function()
+    i = i + 1
+    if i==1 then return a[i], days[a[i]] end
+    if not a[i] then return nil,nil end
+    while days[a[i]].desc==days[a[i-1]].desc do i = i + 1 end
+    return a[i], days[a[i]]
+  end
+end
+
 CREATE_DAYS_ENTRY {
   desc = "Светлое Христово Воскресение. ПАСХА",
   keys = { 'EASTER', "PASHA", "PASCHA", "RESURRECTION" },
@@ -2187,14 +2202,85 @@ local function find_all_dates(year, properties)
   return table.unpack(result)
 end
 
+local days_first_keys = {}
+-- fill days_first_keys table
+for k,v in iterator_by_firstkeys_of_days_table() do
+  days_first_keys[#days_first_keys+1] = k
+end
+
+local ymd = {}
+-- fill ymd table
+for y = 1, INDICTION_LENGTH do
+  for p = 1, #days_first_keys do
+    local dates = { days[days_first_keys[p]].calc(y) }
+    if dates[1]==0 then goto continue end
+    for i=1, #dates, 2 do
+      local m = dates[i]
+      local d = dates[i+1]
+      local key = string.format("%.3d%.2d%.2d", y, m, d)
+      if ymd[key] == nil then ymd[key] = {} end
+      ymd[key][#ymd[key] + 1] = p
+    end
+    ::continue::
+  end
+end
+
+local function find_properties(year, month, day)
+  if not check_ymd(year, month, day) then
+    error"find_properties: invalid 'year, month, day' values"
+  end
+  return table.unpack( ymd[ string.format("%.3d%.2d%.2d", year, month, day) ] )
+end
+
+local function description(parameter)
+  local t = {}
+  local result = ""
+  if type(parameter)=='table' then
+    t = parameter
+  elseif type(parameter)=='string' then
+    t[1] = parameter
+  else
+    error"description: invalid parameter"
+  end
+  for i,property in ipairs(t) do
+    if days[property] ~= nil then
+      result = result .. days[property][desc] .. '. '
+    end
+  end
+  return result
+end
+
+local function apostol_fast_length(year)
+  if not check_y(year) then
+    error"apostol_fast_length: invalid year value"
+  end
+  local l = leap(year)
+  local x1 = 0
+  local x2 = 180
+  if l then x2 = 181 end
+  local easter_m, easter_d = easter(year)
+  for i = 1, (easter_m - 1) do  x1 = x1 + m_size(i, l) end
+  x1 = x1 + easter_d
+  return (x2 - x1 - 57)
+end
+
 return {
+-- Constants
   INDICTION_LENGTH                       = INDICTION_LENGTH,
+-- Functions
   is_leap_year                           = leap,
   month_length                           = m_size,
   easter_date                            = easter,
   to_year_number_in_fullindiction        = to_year_number_in_fullindiction,
-  days                                   = days,
   find_date                              = find_date,
   is_date_of                             = is_date_of,
   find_all_dates                         = find_all_dates,
+  find_properties                        = find_properties,
+  description                            = description,
+  apostol_fast_length                    = apostol_fast_length,
+  iterator_by_firstkeys_of_days_table    = iterator_by_firstkeys_of_days_table,
+-- Tables
+  days                                   = days,
+  days_first_keys                        = days_first_keys,
+  ymd                                    = ymd,
 }

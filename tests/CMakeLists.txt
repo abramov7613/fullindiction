@@ -24,6 +24,13 @@ add_executable(find_properties_test
 )
 target_link_libraries(find_properties_test PRIVATE catch2 fullindiction)
 
+add_executable(apostol_fast_length_test
+  "${CMAKE_CURRENT_LIST_DIR}/apostol_fast_length.cpp"
+  "${CMAKE_CURRENT_LIST_DIR}/my_test_framework.hpp"
+)
+target_link_libraries(apostol_fast_length_test PRIVATE catch2 fullindiction)
+
 add_test(NAME easter_date_test COMMAND easter_date_test)
 add_test(NAME find_date_test COMMAND find_date_test)
 add_test(NAME find_properties_test COMMAND find_properties_test)
+add_test(NAME apostol_fast_length_test COMMAND apostol_fast_length_test)

@@ -42,20 +42,6 @@ end
 local fi = require"fullindiction"
 local h_file   = assert(io.open(arg[1] ,"w"))
 local cpp_file = assert(io.open(arg[2] ,"w"))
-local DAY_PROPERTIES = {}
-local iterator_by_firstkeys_of_days_table = function()
-  local a = {}
-  for n in pairs(fi.days) do a[#a + 1] = n end
-  table.sort(a, function(x, y) return fi.days[x].index < fi.days[y].index end)
-  local i = 0
-  return function()
-    i = i + 1
-    if i==1 then return a[i], fi.days[a[i]] end
-    if not a[i] then return nil,nil end
-    while fi.days[a[i]].desc==fi.days[a[i-1]].desc do i = i + 1 end
-    return a[i], fi.days[a[i]]
-  end
-end
 
 --##################################################################
 --####################  Generate header file  ######################
@@ -80,16 +66,15 @@ using MonthDay = std::pair<int,int> ;
 
 enum class DayProperty {
 ]])
-  for k,v in iterator_by_firstkeys_of_days_table() do
+  for k,v in fi.iterator_by_firstkeys_of_days_table() do
     h_file:write('  ', k, ',///< ', v.desc, '\n')
     temp_table[v.desc] = k
-    DAY_PROPERTIES[#DAY_PROPERTIES+1] = k
   end
   h_file:write('  DAY_PROPERTY_SIZE\n}; using enum DayProperty;\n')
   h_file:write('// таблица псевдонимов\n')
   local iterator_by_not_firstkeys_of_days_table = function()
     local t = {}
-    for n in iterator_by_firstkeys_of_days_table() do t[n] = true end
+    for n in fi.iterator_by_firstkeys_of_days_table() do t[n] = true end
     local a = {}
     for n in pairs(fi.days) do
       if not t[n] then a[#a + 1] = n end
@@ -237,13 +222,13 @@ constexpr void check_date(const int year_number_in_fullindiction, const MonthDay
   end
   local oct_str = {}
   local SizeOfDayProperty = 1
-  if #DAY_PROPERTIES > 255 then SizeOfDayProperty = 2 end
-  for p = 1, #DAY_PROPERTIES do -- save all calculations to bytes sequence
+  if #fi.days_first_keys > 255 then SizeOfDayProperty = 2 end
+  for p = 1, #fi.days_first_keys do -- save all calculations to bytes sequence
     for y = 1, fi.INDICTION_LENGTH do
       oct_str[#oct_str + 1] = '  "'
       oct_str[#oct_str + 1] = to_octets(p-1, SizeOfDayProperty) -- 1 or 2 bytes for DayProperty value as int
       oct_str[#oct_str + 1] = to_octets(y, 2)                   -- 2 bytes for year number in indiction range
-      local dates = { fi.days[DAY_PROPERTIES[p]].calc(y) }
+      local dates = { fi.days[fi.days_first_keys[p]].calc(y) }
       if dates[1]==0 then dates = {} end
       oct_str[#oct_str + 1] = to_octets(#dates//2)              -- 1 byte for count of dates
       for i=1, #dates, 2 do
@@ -259,7 +244,7 @@ class ARRAY_OF_DATES_BY_PROPERTY_AND_YEAR {
 ]])
   local buf = table.concat(oct_str)
   cpp_file:write(buf, '  , ', select(2, string.gsub(buf, '\\', '\\')), ');\n')
-  cpp_file:write('  constexpr static auto P_COUNT = ', #DAY_PROPERTIES, ' ;\n')
+  cpp_file:write('  constexpr static auto P_COUNT = ', #fi.days_first_keys, ' ;\n')
   cpp_file:write([[
   std::array< std::array< std::vector<uint8_t>, INDICTION_LENGTH >, P_COUNT > arr_ ;
 public:
@@ -299,23 +284,8 @@ public:
   }
 }; // class ARRAY_OF_DATES_BY_PROPERTY_AND_YEAR
 ]])
-  local ymd_table = {}
-  for y = 1, fi.INDICTION_LENGTH do -- save all calculations to ymd_table
-    for p = 1, #DAY_PROPERTIES do
-      local dates = { fi.days[DAY_PROPERTIES[p]].calc(y) }
-      if dates[1]==0 then goto continue end
-      for i=1, #dates, 2 do
-        local m = dates[i]
-        local d = dates[i+1]
-        local key = string.format("%.3d%.2d%.2d", y, m, d)
-        if ymd_table[key] == nil then ymd_table[key] = {} end
-        ymd_table[key][#ymd_table[key] + 1] = p
-      end
-      ::continue::
-    end
-  end
   oct_str = {}
-  for key,val in pairs(ymd_table) do -- convert ymd_table to bytes sequence
+  for key,val in pairs(fi.ymd) do -- convert fi.ymd to bytes sequence
     if #val > 0 then
       local year = tonumber(key:sub(1,3))
       local month = tonumber(key:sub(4,5))
@@ -424,14 +394,15 @@ bool is_date_of(int y, MonthDay d, DayProperty p)
 
 int apostol_fast_length(int y)
 {
+  static const std::array<std::uint8_t, INDICTION_LENGTH> data = {
+]])
+  for y = 1, fi.INDICTION_LENGTH do
+    cpp_file:write('    ', fi.apostol_fast_length(y), ',\n')
+  end
+  cpp_file:write([[
+  };
   check_year_number(y) ;
-  const bool leap = is_leap(y) ;
-  int x1 = 0;
-  int x2 = leap ? 181 : 180 ;
-  auto pasha = easter_date(y);
-  for (int i=1; i<pasha.first; ++i) x1 += month_length(i, leap) ;
-  x1 += pasha.second ;
-  return x2 - x1 - 57 ;
+  return data[y - 1];
 }
 
 std::vector<DayProperty> find_properties(int y, MonthDay md)
@@ -467,7 +438,7 @@ std::string description(DayProperty p)
   using namespace std::literals;
   static const std::unordered_map<DayProperty, std::string_view> data = {
 ]])
-  for k,v in iterator_by_firstkeys_of_days_table() do
+  for k,v in fi.iterator_by_firstkeys_of_days_table() do
     cpp_file:write('    { ', k, ', "', v.desc, '"sv },\n')
   end
   cpp_file:write([[
