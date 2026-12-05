@@ -224,16 +224,13 @@ function Date:dtowd(weekday) -- change date to first weekday before current
   return self
 end
 
-function Date:weekdays_count_from_self_to(year, month, day, target_weekday)
-  local d = Date:new(year, month, day)
-  local days = self:cjdn() - d:cjdn()
-  local start_weekday = self:wd()
-  if days < 0 then
-    days = d:cjdn() - self:cjdn()
-    start_weekday = d:wd()
-  end
-  local offset = (target_weekday - start_weekday) % 7
-  return math.floor(days / 7) + (days % 7 > offset and 1 or 0)
+function Date:days_since_year_start()
+  local leap = self:l()
+  local max_day = self:ml()
+  local result = self.day
+  for m = 1, self.month-1 do result = result + m_size(m, leap) end
+  if leap and self.month > 2 then result = result + 1 end
+  return result
 end
 
 --#######################################################################--
@@ -2287,15 +2284,23 @@ local function apostol_fast_length(year)
 end
 
 local function n_after_pentecost(year, month, day)
+  local weekdays_count_in_period = function(days, start_weekday, target_weekday)
+    local offset = (target_weekday - start_weekday) % 7
+    return math.floor(days / 7) + (days % 7 > offset and 1 or 0)
+  end
   local d = Date:new(year, month, day)
   local pentecost = GET_DATEOBJ(year, 'PENTECOST')
   if d == pentecost then return 0 end
+  local days = 0
   if d < pentecost then
     local prev_year = year - 1
     if prev_year < 1 then prev_year = INDICTION_LENGTH end
     pentecost = GET_DATEOBJ(prev_year, 'PENTECOST')
+    days = 365 - pentecost:days_since_year_start() + d:days_since_year_start() + (pentecost:l() and 1 or 0)
+  else
+    days = d:days_since_year_start() - pentecost:days_since_year_start()
   end
-  return pentecost:weekdays_count_from_self_to(year, month, day, 1)
+  return weekdays_count_in_period(days + 1, 0, 1)
 end
 
 return {

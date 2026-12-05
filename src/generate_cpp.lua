@@ -110,6 +110,8 @@ int apostol_fast_length(int year_number_in_fullindiction) ;
 std::string description(DayProperty) ;                     // in utf8
 std::string description(const std::vector<DayProperty>&) ; // in utf8
 int to_year_number_in_fullindiction(int year) ;
+int n_after_pentecost(int year_number_in_fullindiction, MonthDay date) ;
+int n_after_pentecost(int year_number_in_fullindiction, int month, int day) ;
 
 } // namespace fullindiction
 ]])
@@ -199,6 +201,29 @@ constexpr void check_date(const int year_number_in_fullindiction, const MonthDay
     throw std::runtime_error("fullindiction: invalid month number");
   if (date.second < 1 || date.second > month_length(date.first, is_leap(year_number_in_fullindiction)))
     throw std::runtime_error("fullindiction: invalid day number");
+}
+
+constexpr int days_since_year_start(int year_number_in_fullindiction, MonthDay date)
+{
+  check_date(year_number_in_fullindiction, date);
+  const bool isLeapYear = is_leap(year_number_in_fullindiction);
+  int maxDay = month_length(date.first, isLeapYear);
+  int result = date.second;
+  for (int m = 1; m < date.first; ++m) result += month_length(m, isLeapYear);
+  if (isLeapYear && date.first > 2) ++result;
+  return result;
+}
+
+constexpr int weekdays_count_in_period(int days, int start_weekday, int target_weekday)
+{
+  if (days < 0)
+      throw std::invalid_argument("days must be non-negative");
+  if (start_weekday < 0 || start_weekday > 6)
+      throw std::invalid_argument("start_weekday must be between 0 and 6");
+  if (target_weekday < 0 || target_weekday > 6)
+      throw std::invalid_argument("target_weekday must be between 0 and 6");
+  const int offset = (target_weekday - start_weekday + 7) % 7;
+  return days / 7 + (days % 7 > offset ? 1 : 0);
 }
 ]])
   local to_octets = function (x, length)
@@ -452,6 +477,29 @@ std::string description(const std::vector<DayProperty>& p)
   std::string result;
   for (auto x: p) { result += description(x) + ". "; }
   return result;
+}
+
+int n_after_pentecost(int y, MonthDay md)
+{
+  check_date(y, md);
+  auto pentecost = find_date(y, PENTECOST);
+  if (pentecost == md) return 0;
+  int days = 0;
+  if (md < pentecost) {
+    int prev_y = y - 1;
+    if (prev_y < 1) prev_y = INDICTION_LENGTH;
+    pentecost = find_date(prev_y, PENTECOST);
+    days = 365 - days_since_year_start(prev_y, pentecost) ;
+    days += days_since_year_start(y, md) + (is_leap(prev_y) ? 2 : 1);
+  } else {
+    days = days_since_year_start(y, md) - days_since_year_start(y, pentecost) + 1;
+  }
+  return weekdays_count_in_period(days, 0, 1);
+}
+
+int n_after_pentecost(int y, int m, int d)
+{
+  return n_after_pentecost(y, {m, d});
 }
 
 } // namespace fullindiction
