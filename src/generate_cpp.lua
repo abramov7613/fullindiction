@@ -112,6 +112,7 @@ std::string description(const std::vector<DayProperty>&) ; // in utf8
 int to_year_number_in_fullindiction(int year) ;
 int n_after_pentecost(int year_number_in_fullindiction, MonthDay date) ;
 int n_after_pentecost(int year_number_in_fullindiction, int month, int day) ;
+std::pair<int,int> readings_indent(int year_number_in_fullindiction) ;
 
 } // namespace fullindiction
 ]])
@@ -500,6 +501,20 @@ int n_after_pentecost(int y, MonthDay md)
 int n_after_pentecost(int y, int m, int d)
 {
   return n_after_pentecost(y, {m, d});
+}
+
+std::pair<int,int> readings_indent(int y)
+{
+  check_year_number(y) ;
+  static const std::array data = {
+]])
+  for y = 1, fi.INDICTION_LENGTH do
+    local result_winter, result_autumn = fi.readings_indent(y)
+    cpp_file:write('    std::make_pair( ', result_winter, ', ', result_autumn, ' ),\n')
+  end
+  cpp_file:write([[
+  };
+  return data[y - 1] ;
 }
 
 } // namespace fullindiction

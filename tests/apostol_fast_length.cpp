@@ -12,10 +12,10 @@ TEST_CASE( "test function 'apostol_fast_length'" ){
                               .string();
 
   SECTION( "test for input parameters" ){
-    REQUIRE_THROWS( fi::easter_date(-1) );
-    REQUIRE_THROWS( fi::easter_date(0) );
-    REQUIRE_THROWS( fi::easter_date(533) );
-    REQUIRE_NOTHROW( fi::easter_date(1) );
+    REQUIRE_THROWS( fi::apostol_fast_length(-1) );
+    REQUIRE_THROWS( fi::apostol_fast_length(0) );
+    REQUIRE_THROWS( fi::apostol_fast_length(533) );
+    REQUIRE_NOTHROW( fi::apostol_fast_length(1) );
   }
 
   SECTION( "test for return values" ){

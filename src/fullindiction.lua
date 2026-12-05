@@ -2303,6 +2303,32 @@ local function n_after_pentecost(year, month, day)
   return weekdays_count_in_period(days + 1, 0, 1)
 end
 
+local function readings_indent(year)
+  if not check_y(year) then
+    error"readings_indent_calc: invalid year value"
+  end
+  local sun_after_exaltation = GET_DATEOBJ(year, 'SUN_AFTER_EXALTATION')
+  local sun_after_baptism = GET_DATEOBJ(year, 'SUN_AFTER_BAPTISM')
+  local publican_pharisee_sun = GET_DATEOBJ(year, 'PUBLICAN_PHARISEE_SUN')
+  local baptism_weekday = Date:new(year, 1, 6):wd()
+  local result_autumn = 17 - n_after_pentecost( sun_after_exaltation:ymd() )
+  local result_winter = 0 -- алгоритм взят из "А.Кашкин - стр.126"
+  if not (sun_after_baptism==publican_pharisee_sun and baptism_weekday~=0 and baptism_weekday~=1) then
+    if sun_after_baptism==publican_pharisee_sun and (baptism_weekday==0 or baptism_weekday==1) then
+      result_winter = result_winter - 1
+    end
+    if sun_after_baptism ~= publican_pharisee_sun then
+      if baptism_weekday==0 or baptism_weekday==1 then result_winter = result_winter - 1 end
+      local d = GET_DATEOBJ(year, 'SUN_AFTER_BAPTISM')
+      while d ~= publican_pharisee_sun do
+        result_winter = result_winter - 1
+        d:i(7)
+      end
+    end
+  end
+  return result_winter, result_autumn
+end
+
 return {
 -- Constants
   INDICTION_LENGTH                       = INDICTION_LENGTH,
@@ -2318,6 +2344,7 @@ return {
   description                            = description,
   apostol_fast_length                    = apostol_fast_length,
   n_after_pentecost                      = n_after_pentecost,
+  readings_indent                        = readings_indent,
   iterator_by_firstkeys_of_days_table    = iterator_by_firstkeys_of_days_table,
 -- Tables
   days                                   = days,

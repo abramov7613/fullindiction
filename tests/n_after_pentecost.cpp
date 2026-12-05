@@ -12,15 +12,15 @@ TEST_CASE( "test function 'n_after_pentecost'" ){
                               .string();
 
   SECTION( "test for input parameters" ){
-    REQUIRE_THROWS( fi::find_properties(-1, MD{1,1}) );
-    REQUIRE_THROWS( fi::find_properties(0, MD{1,1}) );
-    REQUIRE_THROWS( fi::find_properties(533, MD{1,1}) );
-    REQUIRE_THROWS( fi::find_properties(1, MD{0,1}) );
-    REQUIRE_THROWS( fi::find_properties(1, MD{1,0}) );
-    REQUIRE_THROWS( fi::find_properties(1, MD{55,1}) );
-    REQUIRE_THROWS( fi::find_properties(1, MD{1, -15}) );
+    REQUIRE_THROWS( fi::n_after_pentecost(-1, MD{1,1}) );
+    REQUIRE_THROWS( fi::n_after_pentecost(0, MD{1,1}) );
+    REQUIRE_THROWS( fi::n_after_pentecost(533, MD{1,1}) );
+    REQUIRE_THROWS( fi::n_after_pentecost(1, MD{0,1}) );
+    REQUIRE_THROWS( fi::n_after_pentecost(1, MD{1,0}) );
+    REQUIRE_THROWS( fi::n_after_pentecost(1, MD{55,1}) );
+    REQUIRE_THROWS( fi::n_after_pentecost(1, MD{1, -15}) );
 
-    REQUIRE_NOTHROW( fi::find_properties(1, MD{1,1}) );
+    REQUIRE_NOTHROW( fi::n_after_pentecost(1, MD{1,1}) );
   }
 
   SECTION( "test for return values" ){
