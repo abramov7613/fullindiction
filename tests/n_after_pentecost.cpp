@@ -44,7 +44,6 @@ TEST_CASE( "test function 'n_after_pentecost'" ){
       INFO("param1 = " << param1 << "; " << "param2 = "
                        << param2 << "; " << "param3 = "
                        << param3 << "; " << "result = " << result);
-      param1 = fi::to_year_number_in_fullindiction(param1);
       REQUIRE( fi::n_after_pentecost(param1, param2, param3) == result );
     }
   }

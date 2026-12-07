@@ -48,6 +48,11 @@ add_executable(readings_indent
 )
 target_link_libraries(readings_indent PRIVATE catch2 fullindiction)
 
+add_test(
+  NAME fullindiction_lua_test
+  COMMAND ${LUA_EXECUTABLE} fullindiction_lua_test.lua
+  WORKING_DIRECTORY ${CMAKE_CURRENT_LIST_DIR}
+)
 add_test(NAME easter_date_test COMMAND easter_date_test)
 add_test(NAME find_date_test COMMAND find_date_test)
 add_test(NAME find_properties_test COMMAND find_properties_test)

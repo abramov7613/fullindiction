@@ -32,12 +32,12 @@ local INDICTION_OFFSET = 1940
 --#######################################################################--
 
 local function check_y(y)
-  if type(y)~='number' or (y<1 or y>INDICTION_LENGTH) then return false end
+  if math.type(y)~='integer' or (y<1 or y>INDICTION_LENGTH) then return false end
   return true
 end
 
 local function check_m(m)
-  if type(m)~='number' or (m<1 or m>12) then return false end
+  if math.type(m)~='integer' or (m<1 or m>12) then return false end
   return true
 end
 
@@ -62,7 +62,7 @@ end
 
 local function check_ymd(y,m,d)
   if not check_y(y) or not check_m(m) then return false end
-  if type(d)~='number' or d<1 or d>m_size(m, leap(y)) then return false end
+  if math.type(d)~='integer' or d<1 or d>m_size(m, leap(y)) then return false end
   return true
 end
 
@@ -100,16 +100,17 @@ end
 function Date:assign(t) -- assign operation where 't' is table as { [y,] m, d }
   if type(t)~='table' then error"Date:assign error" end
   if #t==2 then
+    if not check_ymd(self.year, t[1], t[2]) then error"Date:assign error" end
     self.month = t[1]
     self.day = t[2]
   elseif #t==3 then
+    if not check_ymd(t[1], t[2], t[3]) then error"Date:assign error" end
     self.year = t[1]
     self.month = t[2]
     self.day = t[3]
   else
     error"Date:assign error - invalid size of t"
   end
-  if not check_ymd(self.year, self.month, self.day) then error"Date:assign error" end
   return self
 end
 
@@ -209,6 +210,9 @@ function Date:d(c) -- decrement self
 end
 
 function Date:itowd(weekday) -- change date to first weekday after current
+  assert(weekday >= 0 and weekday <= 6
+          and weekday == math.floor(weekday),
+          "Date:itowd() error: weekday must be between 0 and 6")
   repeat
     if(weekday == self:wd()) then break; end
     self:i()
@@ -217,6 +221,9 @@ function Date:itowd(weekday) -- change date to first weekday after current
 end
 
 function Date:dtowd(weekday) -- change date to first weekday before current
+  assert(weekday >= 0 and weekday <= 6
+          and weekday == math.floor(weekday),
+          "Date:dtowd() error: weekday must be between 0 and 6")
   repeat
     if(weekday == self:wd()) then break; end
     self:d()
@@ -2184,6 +2191,9 @@ CREATE_DAYS_ENTRY {
 --#######################################################################--
 
 local function to_year_number_in_fullindiction(year)
+  if math.type(year)~='integer' then
+    error"to_year_number_in_fullindiction: invalid year value"
+  end
   return (year - INDICTION_OFFSET - 1) % 532 + 1
 end
 
@@ -2305,7 +2315,7 @@ end
 
 local function readings_indent(year)
   if not check_y(year) then
-    error"readings_indent_calc: invalid year value"
+    error"readings_indent: invalid year value"
   end
   local sun_after_exaltation = GET_DATEOBJ(year, 'SUN_AFTER_EXALTATION')
   local sun_after_baptism = GET_DATEOBJ(year, 'SUN_AFTER_BAPTISM')
