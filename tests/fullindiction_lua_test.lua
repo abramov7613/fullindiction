@@ -272,3 +272,43 @@ do -- test function 'n_after_pentecost'
   end
   file:close()
 end -- test function 'n_after_pentecost'
+
+
+do -- test function 'readings_indent'
+  local errmsg = "function 'readings_indent' error"
+  local invalid_values = {
+      0,
+      -1,
+      533,
+      1000,
+      1.5,
+      "1",
+      true,
+      {},
+      function() end
+  }
+  for _, value in ipairs(invalid_values) do
+      local ok, err = pcall(fi.readings_indent, value)
+      assert(not ok, errmsg .. ": oжидалась ошибка для аргумента: " .. tostring(value))
+      assert(err ~= nil, errmsg)
+  end
+  local file, err = io.open('readings_indent.txt', "r")
+  if not file then error(errmsg .. ": Не удалось открыть файл: " .. err) end
+  local lineN = 0
+  for line in file:lines() do
+    lineN = lineN + 1
+    if line:match("^%s*#") then goto continue end
+    local p, r1, r2 = line:match( "^%s*(%d+)%s+(-?%d+)%s+(-?%d+)%s*$" )
+    if p and r1 and r2 then
+        local result1, result2 = fi.readings_indent(tonumber(p))
+        assert(
+          result1 == tonumber(r1) and result2 == tonumber(r2),
+          errmsg .. ", файл readings_indent.txt, строка " .. lineN
+        )
+    else
+        error(errmsg .. ", readings_indent.txt: Ошибка формата строки " .. lineN)
+    end
+    ::continue::
+  end
+  file:close()
+end -- test function 'readings_indent'
