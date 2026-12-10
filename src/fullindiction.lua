@@ -240,6 +240,10 @@ function Date:days_since_year_start()
   return result
 end
 
+function Date:dsys()
+  return self:days_since_year_start()
+end
+
 --#######################################################################--
 --#########################   days table    #############################--
 --#######################################################################--
@@ -2190,6 +2194,8 @@ CREATE_DAYS_ENTRY {
 --######################   user API functions   #########################--
 --#######################################################################--
 
+-- преобразует число года юлианского календаря в порядковый номер
+-- года внутри великого индиктиона
 local function to_year_number_in_fullindiction(year)
   if math.type(year)~='integer' then
     error"to_year_number_in_fullindiction: invalid year value"
@@ -2197,6 +2203,10 @@ local function to_year_number_in_fullindiction(year)
   return (year - INDICTION_OFFSET - 1) % 532 + 1
 end
 
+-- вычисляет дату по 2-ум признакам: порядковый номер года внутри великого
+-- индиктиона, и строковый ключ из таблицы 'days'. Возвращает несколько
+-- значений (минимум 2) в формате: месяц, день, месяц, день, месяц, день ...
+-- для некоторых комбинаций возможен результат: 0,0
 local function find_date(year, property)
   if not check_y(year) then
     error"find_date: invalid year value"
@@ -2207,16 +2217,8 @@ local function find_date(year, property)
   return days[property]["calc"](year)
 end
 
-local function is_date_of(year, month, day, property)
-  local t = { find_date(year, property) }
-  for i=1, #t, 2 do
-    if t[i] == month and t[i+1] == day then
-      return true
-    end
-  end
-  return false
-end
-
+-- тоже что и 'find_date' но для нескольких признаков объединенных
+-- в массив-таблицу 'properties'
 local function find_all_dates(year, properties)
   if type(properties)~='table' or #properties < 1 then
     error"find_all_dates: invalid properties value"
@@ -2229,6 +2231,20 @@ local function find_all_dates(year, properties)
   return table.unpack(result)
 end
 
+-- проверяет дату на соответствие признаку из набора ключей
+-- таблицы 'days'. На входе дата где 'year' - порядковый номер года
+-- внутри великого индиктиона и строковый ключ; возвращает true/false.
+local function is_date_of(year, month, day, property)
+  local t = { find_date(year, property) }
+  for i=1, #t, 2 do
+    if t[i] == month and t[i+1] == day then
+      return true
+    end
+  end
+  return false
+end
+
+-- таблицы для индексирования ключей
 local days_first_keys_str = {}
 local days_first_keys_int = {}
 -- fill days_first_keys_str & days_first_keys_int tables
@@ -2237,6 +2253,7 @@ for k,v in iterator_by_firstkeys_of_days_table() do
   days_first_keys_int[k] = #days_first_keys_str
 end
 
+-- таблица для индексирования и быстрого поиска дат
 local ymd = {}
 -- fill ymd table
 for y = 1, INDICTION_LENGTH do
@@ -2254,6 +2271,9 @@ for y = 1, INDICTION_LENGTH do
   end
 end
 
+-- возвращает несколько значений (>=0) в виде строковых ключей из
+-- таблицы 'days', соответствующих указанной дате, где 'year' это
+-- порядковый номер года внутри великого индиктиона
 local function find_properties(year, month, day)
   if not check_ymd(year, month, day) then
     error"find_properties: invalid 'year, month, day' values"
@@ -2261,6 +2281,9 @@ local function find_properties(year, month, day)
   return table.unpack( ymd[ string.format("%.3d%.2d%.2d", year, month, day) ] )
 end
 
+-- возвращает строку-комментарий из таблицы 'days', соответствующий
+-- указанному ключу; на входе - строка или массив строк-ключей из
+-- таблицы 'days'; на выходе - строка utf8.
 local function description(parameter)
   local t = {}
   local result = ""
@@ -2279,6 +2302,8 @@ local function description(parameter)
   return result
 end
 
+-- вычисляет длительность апостолького поста в днях, на входе
+-- порядковый номер года внутри великого индиктиона
 local function apostol_fast_length(year)
   if not check_y(year) then
     error"apostol_fast_length: invalid year value"
@@ -2293,6 +2318,9 @@ local function apostol_fast_length(year)
   return (x2 - x1 - 57)
 end
 
+-- вычисляет номер по пятидесятнице для указанной даты, где 'year' это
+-- порядковый номер года внутри великого индиктиона; результат для
+-- воскресных дней: номер недели, для будней: номер седмицы.
 local function n_after_pentecost(year, month, day)
   local weekdays_count_in_period = function(days, start_weekday, target_weekday)
     local offset = (target_weekday - start_weekday) % 7
@@ -2306,13 +2334,18 @@ local function n_after_pentecost(year, month, day)
     local prev_year = year - 1
     if prev_year < 1 then prev_year = INDICTION_LENGTH end
     pentecost = GET_DATEOBJ(prev_year, 'PENTECOST')
-    days = 365 - pentecost:days_since_year_start() + d:days_since_year_start() + (pentecost:l() and 1 or 0)
+    days = 365 - pentecost:dsys() + d:dsys() + (pentecost:l() and 1 or 0)
   else
-    days = d:days_since_year_start() - pentecost:days_since_year_start()
+    days = d:dsys() - pentecost:dsys()
   end
   return weekdays_count_in_period(days + 1, 0, 1)
 end
 
+-- вычисляет размер отступки/преступки для апостольских/евангельских
+-- чтений (в седмицах) на литургии; на входе - порядковый номер года внутри
+-- великого индиктиона; на выходе - кол-во седмиц, отрицательное для отступкu,
+-- положительное для преступки, или ноль; возвращает 2 значения: первое для
+-- зимней, второе - для осенней (отступкu/преступки)
 local function readings_indent(year)
   if not check_y(year) then
     error"readings_indent: invalid year value"
@@ -2361,5 +2394,4 @@ return {
   days_first_keys_str                    = days_first_keys_str,
   days_first_keys_int                    = days_first_keys_int,
   ymd                                    = ymd,
-
 }
