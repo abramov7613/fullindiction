@@ -30,23 +30,23 @@ add_executable(apostol_fast_length_test
 )
 target_link_libraries(apostol_fast_length_test PRIVATE catch2 fullindiction)
 
-add_executable(to_year_number_in_fullindiction
+add_executable(to_year_number_in_fullindiction_test
   "${CMAKE_CURRENT_LIST_DIR}/to_year_number_in_fullindiction.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/my_test_framework.hpp"
 )
-target_link_libraries(to_year_number_in_fullindiction PRIVATE catch2 fullindiction)
+target_link_libraries(to_year_number_in_fullindiction_test PRIVATE catch2 fullindiction)
 
-add_executable(n_after_pentecost
+add_executable(n_after_pentecost_test
   "${CMAKE_CURRENT_LIST_DIR}/n_after_pentecost.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/my_test_framework.hpp"
 )
-target_link_libraries(n_after_pentecost PRIVATE catch2 fullindiction)
+target_link_libraries(n_after_pentecost_test PRIVATE catch2 fullindiction)
 
-add_executable(readings_indent
+add_executable(readings_indent_test
   "${CMAKE_CURRENT_LIST_DIR}/readings_indent.cpp"
   "${CMAKE_CURRENT_LIST_DIR}/my_test_framework.hpp"
 )
-target_link_libraries(readings_indent PRIVATE catch2 fullindiction)
+target_link_libraries(readings_indent_test PRIVATE catch2 fullindiction)
 
 add_test(
   NAME fullindiction_lua_test
@@ -57,7 +57,6 @@ add_test(NAME easter_date_test COMMAND easter_date_test)
 add_test(NAME find_date_test COMMAND find_date_test)
 add_test(NAME find_properties_test COMMAND find_properties_test)
 add_test(NAME apostol_fast_length_test COMMAND apostol_fast_length_test)
-add_test(NAME to_year_number_in_fullindiction COMMAND to_year_number_in_fullindiction)
-add_test(NAME n_after_pentecost COMMAND n_after_pentecost)
-add_test(NAME readings_indent COMMAND readings_indent)
-
+add_test(NAME to_year_number_in_fullindiction_test COMMAND to_year_number_in_fullindiction_test)
+add_test(NAME n_after_pentecost_test COMMAND n_after_pentecost_test)
+add_test(NAME readings_indent_test COMMAND readings_indent_test)
