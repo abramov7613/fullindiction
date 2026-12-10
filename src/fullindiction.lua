@@ -2223,10 +2223,14 @@ local function find_all_dates(year, properties)
   if type(properties)~='table' or #properties < 1 then
     error"find_all_dates: invalid properties value"
   end
-  local result = {}
+  local buf = {}
   for i,property in ipairs(properties) do
     local dd = { find_date(year, property) }
-    table.move(dd, 1, #dd, #result + 1, result)
+    table.move(dd, 1, #dd, #buf + 1, buf)
+  end
+  local result = {}
+  for i,v in ipairs(buf) do
+    if v and v > 0 then result[#result + 1] = v end
   end
   return table.unpack(result)
 end
