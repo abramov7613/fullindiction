@@ -2259,30 +2259,44 @@ end
 
 -- таблица для индексирования и быстрого поиска дат
 local ymd = {}
--- fill ymd table
-for y = 1, INDICTION_LENGTH do
-  for p = 1, #days_first_keys_str do
-    local dates = { days[days_first_keys_str[p]].calc(y) }
-    if dates[1]==0 then goto continue end
-    for i=1, #dates, 2 do
-      local m = dates[i]
-      local d = dates[i+1]
-      local key = string.format("%.3d%.2d%.2d", y, m, d)
-      if ymd[key] == nil then ymd[key] = {} end
-      ymd[key][#ymd[key] + 1] = days_first_keys_str[p]
+setmetatable(ymd, {
+  __index = (function()
+    local initialized = false
+    return function(tbl, key)
+      if not initialized then
+        for y = 1, INDICTION_LENGTH do
+          for p = 1, #days_first_keys_str do
+            local dates = { days[days_first_keys_str[p]].calc(y) }
+            if dates[1]==0 then goto continue end
+            for i=1, #dates, 2 do
+              local m = dates[i]
+              local d = dates[i+1]
+              local k = string.format("%.3d%.2d%.2d", y, m, d)
+              local t1 = {}
+              if rawget(tbl, k) ~= nil then t1 = rawget(tbl, k) end
+              t1[#t1 + 1] = days_first_keys_str[p]
+              rawset(tbl, k, t1)
+            end
+            ::continue::
+          end
+        end
+        initialized = true
+      end
+      return rawget(tbl, key)
     end
-    ::continue::
-  end
-end
+  end)()
+})
 
--- возвращает несколько значений (>=0) в виде строковых ключей из
+-- возвращает nil или несколько значений в виде строковых ключей из
 -- таблицы 'days', соответствующих указанной дате, где 'year' это
 -- порядковый номер года внутри великого индиктиона
 local function find_properties(year, month, day)
   if not check_ymd(year, month, day) then
     error"find_properties: invalid 'year, month, day' values"
   end
-  return table.unpack( ymd[ string.format("%.3d%.2d%.2d", year, month, day) ] )
+  local t = ymd[ string.format("%.3d%.2d%.2d", year, month, day) ]
+  if t then return table.unpack(t) end
+  return nil
 end
 
 -- возвращает строку-комментарий из таблицы 'days', соответствующий

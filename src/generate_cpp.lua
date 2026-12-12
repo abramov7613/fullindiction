@@ -311,6 +311,7 @@ public:
 }; // class ARRAY_OF_DATES_BY_PROPERTY_AND_YEAR
 ]])
   oct_str = {}
+  local initialize_ymd_table = fi.ymd['init']
   for key,val in pairs(fi.ymd) do -- convert fi.ymd to bytes sequence
     if #val > 0 then
       local year = tonumber(key:sub(1,3))
