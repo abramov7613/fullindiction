@@ -232,16 +232,12 @@ function Date:dtowd(weekday) -- change date to first weekday before current
 end
 
 function Date:days_since_year_start()
-  local leap = self:l()
-  local max_day = self:ml()
+  local is_leap = self:l()
   local result = self.day
-  for m = 1, self.month-1 do result = result + m_size(m, leap) end
-  if leap and self.month > 2 then result = result + 1 end
+  for m = 1, self.month-1 do
+    result = result + m_size(m, is_leap)
+  end
   return result
-end
-
-function Date:dsys()
-  return self:days_since_year_start()
 end
 
 --#######################################################################--
@@ -4852,23 +4848,20 @@ end
 -- порядковый номер года внутри великого индиктиона; результат для
 -- воскресных дней: номер недели, для будней: номер седмицы.
 local function n_after_pentecost(year, month, day)
-  local weekdays_count_in_period = function(days, start_weekday, target_weekday)
-    local offset = (target_weekday - start_weekday) % 7
-    return math.floor(days / 7) + (days % 7 > offset and 1 or 0)
-  end
   local d = Date:new(year, month, day)
   local pentecost = GET_DATEOBJ(year, 'PENTECOST')
   if d == pentecost then return 0 end
-  local days = 0
   if d < pentecost then
     local prev_year = year - 1
-    if prev_year < 1 then prev_year = INDICTION_LENGTH end
-    pentecost = GET_DATEOBJ(prev_year, 'PENTECOST')
-    days = 365 - pentecost:dsys() + d:dsys() + (pentecost:l() and 1 or 0)
-  else
-    days = d:dsys() - pentecost:dsys()
+    pentecost = GET_DATEOBJ(prev_year < 1 and INDICTION_LENGTH or prev_year, 'PENTECOST')
+    local days = d:cjdn() - pentecost:cjdn()
+    if year == 1 then -- Переход через границу 532
+      days = days + 194313 -- дней в полном 532-летнем цикле: 532 * 365 + 532 / 4
+    end
+    return math.ceil(days / 7)
   end
-  return weekdays_count_in_period(days + 1, 0, 1)
+  local days = d:cjdn() - pentecost:cjdn()
+  return math.ceil(days / 7)
 end
 
 -- вычисляет размер отступки/преступки для апостольских/евангельских
@@ -4902,7 +4895,7 @@ local function readings_indent(year)
   return result_winter, result_autumn
 end
 
--- интерфейс модуля
+-- таблица экспорта из модуля
 return {
 -- Constants
   INDICTION_LENGTH                       = INDICTION_LENGTH,
@@ -4927,5 +4920,4 @@ return {
   days_first_keys_int                    = days_first_keys_int,
   ymd                                    = ymd,
   liturgy_day_evangelie                  = liturgy_day_evangelie,
-
 }
