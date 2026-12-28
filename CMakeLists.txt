@@ -4,7 +4,7 @@ project(fullindiction VERSION 1.0.7)
 
 option(FULLINDICTION_BUILD_TESTS "Build fullindiction tests" ${PROJECT_IS_TOP_LEVEL})
 option(FULLINDICTION_INSTALL "Enable installation rules" ${PROJECT_IS_TOP_LEVEL})
-option(FULLINDICTION_OFFLINEBUILD "Don't download dependencies from internet" ON)
+option(FULLINDICTION_OFFLINEBUILD "Don't download dependencies from internet" OFF)
 
 # try to find lua interpreter in system
 function(check_lua_version result luafile)

@@ -241,7 +241,7 @@ function Date:days_since_year_start()
 end
 
 --#######################################################################--
---#######################   'days' table    #############################--
+--#########                 'days' table                    #############--
 --#######################################################################--
 
 local days = {}
@@ -260,7 +260,7 @@ local days = {}
          порядку добавления нового элемента
 --]]
 
--- добавление новой записи в таблицу
+-- ф-ция добавления новой записи в таблицу
 local days_add_idx = 1
 local function CREATE_DAYS_ENTRY (t)
   if type(t)~='table' or
@@ -280,29 +280,7 @@ local function CREATE_DAYS_ENTRY (t)
   end
 end
 
--- извлечение из таблицы значения в виде объекта класса Date
-local function GET_DATEOBJ(year, key)
-  if type(key)~='string' or days[key]==nil then
-    error"GET_DATEOBJ function error"
-  end
-  return Date:new(year, days[key]["calc"](year))
-end
-
--- итератор по первичным ключам таблицы days
-local function iterator_by_firstkeys_of_days_table()
-  local a = {}
-  for n in pairs(days) do a[#a + 1] = n end
-  table.sort(a, function(x, y) return days[x].index < days[y].index end)
-  local i = 0
-  return function()
-    i = i + 1
-    if i==1 then return a[i], days[a[i]] end
-    if not a[i] then return nil,nil end
-    while days[a[i]].desc==days[a[i-1]].desc do i = i + 1 end
-    return a[i], days[a[i]]
-  end
-end
-
+-- заполнение таблицы
 CREATE_DAYS_ENTRY {
   desc = "Светлое Христово Воскресение. ПАСХА",
   keys = { 'EASTER', "PASHA", "PASCHA", "RESURRECTION" },
@@ -312,283 +290,283 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Понедельник Светлой седмицы",
   keys = { 'BRIGHT_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник Светлой седмицы",
   keys = { 'BRIGHT_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда Светлой седмицы",
   keys = { 'BRIGHT_WED' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг Светлой седмицы",
   keys = { 'BRIGHT_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница Светлой седмицы",
   keys = { 'BRIGHT_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота Светлой седмицы",
   keys = { 'BRIGHT_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 2-я по Пасхе, апостола Фомы́. Антипасха",
   keys = { 'SUN2_AFTER_EASTER', 'ANTIPASHA', 'FOMA_SUN', 'ANTIPASCHA' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник 2-й седмицы по Пасхе",
   keys = { 'WEEK2_AFTER_EASTER_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'ANTIPASHA'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'ANTIPASHA'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник 2-й седмицы по Пасхе. Ра́доница. Поминовение усопших",
   keys = { 'WEEK2_AFTER_EASTER_TUE', 'RADONICA' },
-  calc = function(year) return GET_DATEOBJ(year, 'ANTIPASHA'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'ANTIPASHA'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда 2-й седмицы по Пасхе",
   keys = { 'WEEK2_AFTER_EASTER_WED' },
-  calc = function(year) return GET_DATEOBJ(year, 'ANTIPASHA'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'ANTIPASHA'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг 2-й седмицы по Пасхе",
   keys = { 'WEEK2_AFTER_EASTER_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'ANTIPASHA'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'ANTIPASHA'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница 2-й седмицы по Пасхе",
   keys = { 'WEEK2_AFTER_EASTER_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'ANTIPASHA'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'ANTIPASHA'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота 2-й седмицы по Пасхе",
   keys = { 'WEEK2_AFTER_EASTER_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'ANTIPASHA'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'ANTIPASHA'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 3-я по Пасхе, святых жен-мироносиц",
   keys = { 'SUN3_AFTER_EASTER' },
-  calc = function(year) return GET_DATEOBJ(year, 'ANTIPASHA'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'ANTIPASHA'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник 3-й седмицы по Пасхе",
   keys = { 'WEEK3_AFTER_EASTER_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_EASTER'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_EASTER'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник 3-й седмицы по Пасхе",
   keys = { 'WEEK3_AFTER_EASTER_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_EASTER'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_EASTER'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда 3-й седмицы по Пасхе",
   keys = { 'WEEK3_AFTER_EASTER_WED' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_EASTER'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_EASTER'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг 3-й седмицы по Пасхе",
   keys = { 'WEEK3_AFTER_EASTER_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_EASTER'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_EASTER'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница 3-й седмицы по Пасхе",
   keys = { 'WEEK3_AFTER_EASTER_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_EASTER'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_EASTER'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота 3-й седмицы по Пасхе",
   keys = { 'WEEK3_AFTER_EASTER_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_EASTER'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_EASTER'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 4-я по Пасхе, о расслабленном",
   keys = { 'SUN4_AFTER_EASTER' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_EASTER'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_EASTER'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник 4-й седмицы по Пасхе",
   keys = { 'WEEK4_AFTER_EASTER_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN4_AFTER_EASTER'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN4_AFTER_EASTER'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник 4-й седмицы по Пасхе",
   keys = { 'WEEK4_AFTER_EASTER_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN4_AFTER_EASTER'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN4_AFTER_EASTER'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда 4-й седмицы по Пасхе. Преполове́ние Пятидесятницы",
   keys = { 'WEEK4_AFTER_EASTER_WED', 'MID_PENTECOST' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN4_AFTER_EASTER'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN4_AFTER_EASTER'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг 4-й седмицы по Пасхе",
   keys = { 'WEEK4_AFTER_EASTER_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN4_AFTER_EASTER'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN4_AFTER_EASTER'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница 4-й седмицы по Пасхе",
   keys = { 'WEEK4_AFTER_EASTER_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN4_AFTER_EASTER'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN4_AFTER_EASTER'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота 4-й седмицы по Пасхе",
   keys = { 'WEEK4_AFTER_EASTER_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN4_AFTER_EASTER'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN4_AFTER_EASTER'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 5-я по Пасхе, о самаряны́не",
   keys = { 'SUN5_AFTER_EASTER' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN4_AFTER_EASTER'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN4_AFTER_EASTER'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник 5-й седмицы по Пасхе",
   keys = { 'WEEK5_AFTER_EASTER_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN5_AFTER_EASTER'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN5_AFTER_EASTER'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник 5-й седмицы по Пасхе",
   keys = { 'WEEK5_AFTER_EASTER_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN5_AFTER_EASTER'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN5_AFTER_EASTER'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда 5-й седмицы по Пасхе. Отдание праздника Преполовения Пятидесятницы",
   keys = { 'WEEK5_AFTER_EASTER_WED', 'ENDOF_MID_PENTECOST' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN5_AFTER_EASTER'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN5_AFTER_EASTER'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг 5-й седмицы по Пасхе",
   keys = { 'WEEK5_AFTER_EASTER_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN5_AFTER_EASTER'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN5_AFTER_EASTER'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница 5-й седмицы по Пасхе",
   keys = { 'WEEK5_AFTER_EASTER_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN5_AFTER_EASTER'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN5_AFTER_EASTER'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота 5-й седмицы по Пасхе",
   keys = { 'WEEK5_AFTER_EASTER_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN5_AFTER_EASTER'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN5_AFTER_EASTER'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 6-я по Пасхе, о слепом",
   keys = { 'SUN6_AFTER_EASTER' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN5_AFTER_EASTER'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN5_AFTER_EASTER'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник 6-й седмицы по Пасхе",
   keys = { 'WEEK6_AFTER_EASTER_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN6_AFTER_EASTER'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN6_AFTER_EASTER'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник 6-й седмицы по Пасхе",
   keys = { 'WEEK6_AFTER_EASTER_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN6_AFTER_EASTER'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN6_AFTER_EASTER'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда 6-й седмицы по Пасхе. Отдание праздника Пасхи",
   keys = { 'WEEK6_AFTER_EASTER_WED', 'ENDOF_PASHA', 'ENDOF_PASCHA', 'ENDOF_EASTER' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN6_AFTER_EASTER'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN6_AFTER_EASTER'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг 6-й седмицы по Пасхе. Вознесе́ние Госпо́дне",
   keys = { 'WEEK6_AFTER_EASTER_THU', 'ASCENSION' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN6_AFTER_EASTER'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN6_AFTER_EASTER'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница 6-й седмицы по Пасхе",
   keys = { 'WEEK6_AFTER_EASTER_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN6_AFTER_EASTER'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN6_AFTER_EASTER'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота 6-й седмицы по Пасхе",
   keys = { 'WEEK6_AFTER_EASTER_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN6_AFTER_EASTER'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN6_AFTER_EASTER'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 7-я по Пасхе. Святых отцов Первого Вселенского Собора",
   keys = { 'SUN7_AFTER_EASTER' , 'FATHERS_ECU_COUNCIL_1', 'COUNCIL_1' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN6_AFTER_EASTER'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN6_AFTER_EASTER'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник 7-й седмицы по Пасхе",
   keys = { 'WEEK7_AFTER_EASTER_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN7_AFTER_EASTER'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN7_AFTER_EASTER'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник 7-й седмицы по Пасхе",
   keys = { 'WEEK7_AFTER_EASTER_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN7_AFTER_EASTER'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN7_AFTER_EASTER'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда 7-й седмицы по Пасхе",
   keys = { 'WEEK7_AFTER_EASTER_WED' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN7_AFTER_EASTER'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN7_AFTER_EASTER'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг 7-й седмицы по Пасхе",
   keys = { 'WEEK7_AFTER_EASTER_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN7_AFTER_EASTER'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN7_AFTER_EASTER'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница 7-й седмицы по Пасхе. Отдание праздника Вознесения Господня",
   keys = { 'WEEK7_AFTER_EASTER_FRI', 'ENDOF_ASCENSION' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN7_AFTER_EASTER'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN7_AFTER_EASTER'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -601,8 +579,8 @@ CREATE_DAYS_ENTRY {
         result[#result+1] = v
       end
     end
-    local d = GET_DATEOBJ(year, 'ASCENSION'):i(1)
-    local endof_ascension = GET_DATEOBJ(year, 'ENDOF_ASCENSION')
+    local d = days:get_as_obj(year, 'ASCENSION'):i(1)
+    local endof_ascension = days:get_as_obj(year, 'ENDOF_ASCENSION')
     while d < endof_ascension do
       add(d:md())
       d:i()
@@ -614,49 +592,49 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Суббота 7-й седмицы по Пасхе. Троицкая родительская суббота",
   keys = { 'WEEK7_AFTER_EASTER_SAT', 'TRINITY_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN7_AFTER_EASTER'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN7_AFTER_EASTER'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 8-я по Пасхе. День Святой Тро́ицы. Пятидеся́тница",
   keys = { 'PENTECOST_SUN', 'PENTECOST', 'TRINITY_SUN' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN7_AFTER_EASTER'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN7_AFTER_EASTER'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник Пятидесятницы. День Святаго Духа",
   keys = { 'PENTECOST_MON', 'HOLY_SPIRIT_DAY' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник Пятидесятницы",
   keys = { 'PENTECOST_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда Пятидесятницы",
   keys = { 'PENTECOST_WED' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг Пятидесятницы",
   keys = { 'PENTECOST_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница Пятидесятницы",
   keys = { 'PENTECOST_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота Пятидесятницы. Отдание праздника Пятидесятницы",
   keys = { 'PENTECOST_SAT', 'ENDOF_PENTECOST' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -669,8 +647,8 @@ CREATE_DAYS_ENTRY {
         result[#result+1] = v
       end
     end
-    local d = GET_DATEOBJ(year, 'PENTECOST'):i(1)
-    local endof_pentecost = GET_DATEOBJ(year, 'ENDOF_PENTECOST')
+    local d = days:get_as_obj(year, 'PENTECOST'):i(1)
+    local endof_pentecost = days:get_as_obj(year, 'ENDOF_PENTECOST')
     while d < endof_pentecost do
       add(d:md())
       d:i()
@@ -682,91 +660,91 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Неделя 1-я по Пятидесятнице, Всех святых",
   keys = { 'SUN1_AFTER_PENTECOST', 'ALL_SAINTS' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 2-я по Пятидесятнице. Всех святых, в земле Русской просиявших",
   keys = { 'SUN2_AFTER_PENTECOST', 'ALL_RUS_SAINTS' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN1_AFTER_PENTECOST'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN1_AFTER_PENTECOST'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 3-я по Пятидесятнице",
   keys = { 'SUN3_AFTER_PENTECOST' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN2_AFTER_PENTECOST'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN2_AFTER_PENTECOST'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 4-я по Пятидесятнице",
   keys = { 'SUN4_AFTER_PENTECOST' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_PENTECOST'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_PENTECOST'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя о мытаре́ и фарисе́е",
   keys = { 'PUBLICAN_PHARISEE_SUN' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):d(70):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):d(70):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя о блудном сыне",
   keys = { 'PRODIGAL_SON_SUN' },
-  calc = function(year) return GET_DATEOBJ(year, 'PUBLICAN_PHARISEE_SUN'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'PUBLICAN_PHARISEE_SUN'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя мясопу́стная, о Страшном Суде",
   keys = { 'DREAD_JUDGEMENT_SUN', 'JUDG_SUN' },
-  calc = function(year) return GET_DATEOBJ(year, 'PRODIGAL_SON_SUN'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'PRODIGAL_SON_SUN'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник сырный",
   keys = { 'CHEESE_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'DREAD_JUDGEMENT_SUN'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'DREAD_JUDGEMENT_SUN'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник сырный",
   keys = { 'CHEESE_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'DREAD_JUDGEMENT_SUN'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'DREAD_JUDGEMENT_SUN'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда сырная",
   keys = { 'CHEESE_WED' },
-  calc = function(year) return GET_DATEOBJ(year, 'DREAD_JUDGEMENT_SUN'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'DREAD_JUDGEMENT_SUN'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг сырный",
   keys = { 'CHEESE_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'DREAD_JUDGEMENT_SUN'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'DREAD_JUDGEMENT_SUN'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница сырная",
   keys = { 'CHEESE_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'DREAD_JUDGEMENT_SUN'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'DREAD_JUDGEMENT_SUN'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота сырная",
   keys = { 'CHEESE_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'DREAD_JUDGEMENT_SUN'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'DREAD_JUDGEMENT_SUN'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя сыропустная. Воспоминание Адамова изгнания. Прощеное воскресенье",
   keys = { 'CHEESE_SUN', 'FORGIVENESS_SUN', 'FORGIVENESS' },
-  calc = function(year) return GET_DATEOBJ(year, 'DREAD_JUDGEMENT_SUN'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'DREAD_JUDGEMENT_SUN'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник 1-й седмицы. Начало Великого поста",
   keys = { 'LENT_WEEK1_MON', 'LENT_BEGIN', 'LENT_MON1' },
-  calc = function(year) return GET_DATEOBJ(year, 'CHEESE_SUN'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'CHEESE_SUN'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -774,7 +752,7 @@ CREATE_DAYS_ENTRY {
   keys = { 'GOD_MEETING' },
   calc = function(year)
     local result = Date:new(year,2,2)
-    local lent_begin = GET_DATEOBJ(year, 'LENT_WEEK1_MON')
+    local lent_begin = days:get_as_obj(year, 'LENT_WEEK1_MON')
     while result >= lent_begin do result:d() end
     return result:md()
   end
@@ -784,8 +762,8 @@ CREATE_DAYS_ENTRY {
   desc = "Суббота мясопу́стная. Вселенская родительская суббота",
   keys = { 'MEMORIAL_SAT' },
   calc = function(year)
-    local result = GET_DATEOBJ(year, 'DREAD_JUDGEMENT_SUN'):d()
-    local god_meeting = GET_DATEOBJ(year, 'GOD_MEETING')
+    local result = days:get_as_obj(year, 'DREAD_JUDGEMENT_SUN'):d()
+    local god_meeting = days:get_as_obj(year, 'GOD_MEETING')
     if result == god_meeting then result:d(7) end
     return result:md()
   end
@@ -794,194 +772,194 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Вторник 1-й седмицы великого поста",
   keys = { 'LENT_WEEK1_TUE', 'LENT_TUE1' },
-  calc = function(year) return GET_DATEOBJ(year, 'CHEESE_SUN'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'CHEESE_SUN'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда 1-й седмицы великого поста",
   keys = { 'LENT_WEEK1_WED', 'LENT_WED1' },
-  calc = function(year) return GET_DATEOBJ(year, 'CHEESE_SUN'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'CHEESE_SUN'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг 1-й седмицы великого поста",
   keys = { 'LENT_WEEK1_THU', 'LENT_THU1' },
-  calc = function(year) return GET_DATEOBJ(year, 'CHEESE_SUN'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'CHEESE_SUN'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница 1-й седмицы великого поста",
   keys = { 'LENT_WEEK1_FRI', 'LENT_FRI1' },
-  calc = function(year) return GET_DATEOBJ(year, 'CHEESE_SUN'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'CHEESE_SUN'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота 1-й седмицы великого поста. Вмч. Феодора Тирона",
   keys = { 'LENT_WEEK1_SAT', 'LENT_SAT1', 'THEODOR_SAT', 'FEODOR_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'CHEESE_SUN'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'CHEESE_SUN'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 1-я Великого поста. Торжество Православия",
   keys = { 'LENT_SUN1', 'ORTHODOXY_TRIUMPH' },
-  calc = function(year) return GET_DATEOBJ(year, 'CHEESE_SUN'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'CHEESE_SUN'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник 2-й седмицы великого поста",
   keys = { 'LENT_WEEK2_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN1'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN1'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник 2-й седмицы великого поста",
   keys = { 'LENT_WEEK2_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN1'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN1'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда 2-й седмицы великого поста",
   keys = { 'LENT_WEEK2_WED' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN1'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN1'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг 2-й седмицы великого поста",
   keys = { 'LENT_WEEK2_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN1'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN1'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница 2-й седмицы великого поста",
   keys = { 'LENT_WEEK2_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN1'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN1'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота 2-й седмицы великого поста",
   keys = { 'LENT_WEEK2_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN1'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN1'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 2-я Великого поста. Свт. Григория Паламы, архиеп. Фессалонитского",
   keys = { 'LENT_SUN2', 'GREGORY_PALAMA' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN1'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN1'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник 3-й седмицы великого поста",
   keys = { 'LENT_WEEK3_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN2'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN2'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник 3-й седмицы великого поста",
   keys = { 'LENT_WEEK3_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN2'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN2'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда 3-й седмицы великого поста",
   keys = { 'LENT_WEEK3_WED' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN2'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN2'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг 3-й седмицы великого поста",
   keys = { 'LENT_WEEK3_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN2'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN2'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница 3-й седмицы великого поста",
   keys = { 'LENT_WEEK3_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN2'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN2'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота 3-й седмицы великого поста",
   keys = { 'LENT_WEEK3_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN2'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN2'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 3-я Великого поста, Крестопоклонная",
   keys = { 'LENT_SUN3', 'CROSS_WORSHIP' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN2'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN2'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник 4-й седмицы вел. поста, Крестопоклонной",
   keys = { 'LENT_WEEK4_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN3'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN3'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник 4-й седмицы вел. поста, Крестопоклонной",
   keys = { 'LENT_WEEK4_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN3'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN3'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда 4-й седмицы вел. поста, Крестопоклонной",
   keys = { 'LENT_WEEK4_WED' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN3'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN3'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг 4-й седмицы вел. поста, Крестопоклонной",
   keys = { 'LENT_WEEK4_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN3'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN3'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница 4-й седмицы вел. поста, Крестопоклонной",
   keys = { 'LENT_WEEK4_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN3'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN3'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота 4-й седмицы вел. поста, Крестопоклонной",
   keys = { 'LENT_WEEK4_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN3'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN3'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 4-я Великого поста. Прп. Иоанна Лествичника",
   keys = { 'LENT_SUN4', 'IOAN_LADDER', 'IOANN_LADDER' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN3'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN3'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник 5-й седмицы великого поста",
   keys = { 'LENT_WEEK5_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN4'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN4'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник 5-й седмицы великого поста",
   keys = { 'LENT_WEEK5_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN4'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN4'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда 5-й седмицы великого поста",
   keys = { 'LENT_WEEK5_WED' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN4'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN4'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг 5-й седмицы великого поста",
   keys = { 'LENT_WEEK5_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN4'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN4'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Великий канон, Стояние Марии Египетской",
   keys = { 'GREAT_CANON' },
   calc = function(year)
-    local result = GET_DATEOBJ(year, 'LENT_WEEK5_THU')
+    local result = days:get_as_obj(year, 'LENT_WEEK5_THU')
     if result.month==3 and (result.day==25 or result.day==26) then result:d(2) end
     return result:md()
   end
@@ -990,97 +968,97 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Пятница 5-й седмицы великого поста",
   keys = { 'LENT_WEEK5_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN4'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN4'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота 5-й седмицы великого поста. Суббота Ака́фиста. Похвала́ Пресвятой Богородицы",
   keys = { 'LENT_WEEK5_SAT', 'AKAFIST_SAT', 'AKATHIST_SAT', 'THEOTOKOS_LAUDATION' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN4'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN4'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя 5-я Великого поста. Прп. Марии Египетской",
   keys = { 'LENT_SUN5', 'MARY_OF_EGYPT' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN4'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN4'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Понедельник 6-й седмицы великого поста, ва́ий",
   keys = { 'LENT_WEEK6_MON', 'PALM_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN5'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN5'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Вторник 6-й седмицы великого поста, ва́ий",
   keys = { 'LENT_WEEK6_TUE', 'PALM_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN5'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN5'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Среда 6-й седмицы великого поста, ва́ий",
   keys = { 'LENT_WEEK6_WED', 'PALM_WED' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN5'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN5'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Четверг 6-й седмицы великого поста, ва́ий",
   keys = { 'LENT_WEEK6_THU', 'PALM_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN5'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN5'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Пятница 6-й седмицы великого поста, ва́ий",
   keys = { 'LENT_WEEK6_FRI', 'PALM_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN5'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN5'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Суббота 6-й седмицы великого поста, ва́ий. Лазарева суббота",
   keys = { 'LENT_WEEK6_SAT', 'LAZAR_SAT', 'LAZARUS_SAT', 'PALM_SAT' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN5'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN5'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Неделя ва́ий (цветоно́сная, Вербное воскресенье). Вход Господень в Иерусалим",
   keys = { 'LENT_SUN6', 'PALM_SUN', 'JERUSALEM_ENTRANCE' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN5'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN5'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Страстна́я седмица. Великий Понедельник",
   keys = { 'LENT_WEEK7_MON', 'GREAT_MON' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN6'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN6'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Страстна́я седмица. Великий Вторник",
   keys = { 'LENT_WEEK7_TUE', 'GREAT_TUE' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN6'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN6'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Страстна́я седмица. Великая Среда",
   keys = { 'LENT_WEEK7_WED', 'GREAT_WED' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN6'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN6'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Страстна́я седмица. Великий Четверг. Воспоминание Тайной Ве́чери",
   keys = { 'LENT_WEEK7_THU', 'GREAT_THU' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN6'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN6'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Страстна́я седмица. Великая Пятница",
   keys = { 'LENT_WEEK7_FRI', 'GREAT_FRI' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN6'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN6'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Страстна́я седмица. Великая Суббота",
   keys = { 'LENT_WEEK7_SAT', 'GREAT_SAT', 'LENT_END' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN6'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN6'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -1147,7 +1125,7 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Неделя святых пра́отец",
   keys = { 'HOLY_FOREFATHERS_SUN' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN_BEFORE_CHRISTMAS'):d(1):dtowd(0):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN_BEFORE_CHRISTMAS'):d(1):dtowd(0):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -1312,9 +1290,9 @@ CREATE_DAYS_ENTRY {
   keys = { 'CONVENTION_OF_3_HIERARCHS', 'HIERARCHS_3' },
   calc = function(year)
     local result = Date:new(year,1,30)
-    local d1 = GET_DATEOBJ(year, 'CHEESE_WED')
-    local d2 = GET_DATEOBJ(year, 'CHEESE_FRI')
-    local d3 = GET_DATEOBJ(year, 'MEMORIAL_SAT')
+    local d1 = days:get_as_obj(year, 'CHEESE_WED')
+    local d2 = days:get_as_obj(year, 'CHEESE_FRI')
+    local d3 = days:get_as_obj(year, 'MEMORIAL_SAT')
     if result==d1 or result==d2 or result==d3 then result:d() end
     return result:md()
   end
@@ -1325,8 +1303,8 @@ CREATE_DAYS_ENTRY {
   keys = { 'FOREFEAST_GOD_MEETING' },
   calc = function(year)
     local result = Date:new(year, 2, 1)
-    if result == GET_DATEOBJ(year, 'GOD_MEETING') then return 0,0 end
-    if result == GET_DATEOBJ(year, 'MEMORIAL_SAT') then result:d() end
+    if result == days:get_as_obj(year, 'GOD_MEETING') then return 0,0 end
+    if result == days:get_as_obj(year, 'MEMORIAL_SAT') then result:d() end
     return result:md()
   end
 }
@@ -1335,26 +1313,26 @@ CREATE_DAYS_ENTRY {
   desc = "Отдание праздника Сретения Господня",
   keys = { 'ENDOF_GOD_MEETING' },
   calc = function(year) -- типикон, стр.501
-    local dd = GET_DATEOBJ(year, 'GOD_MEETING')
-    local forgiveness = GET_DATEOBJ(year, 'CHEESE_SUN')
+    local dd = days:get_as_obj(year, 'GOD_MEETING')
+    local forgiveness = days:get_as_obj(year, 'CHEESE_SUN')
     if dd == forgiveness  then return 0,0 end
     local result = Date:new(year, 2, 9)
-    local t1 = GET_DATEOBJ(year, 'PRODIGAL_SON_SUN')
-    local t2 = GET_DATEOBJ(year, 'PRODIGAL_SON_SUN'):i(2)
-    if(dd>=t1 and dd<=t2) then result = GET_DATEOBJ(year, 'PRODIGAL_SON_SUN'):i(5); end
+    local t1 = days:get_as_obj(year, 'PRODIGAL_SON_SUN')
+    local t2 = days:get_as_obj(year, 'PRODIGAL_SON_SUN'):i(2)
+    if(dd>=t1 and dd<=t2) then result = days:get_as_obj(year, 'PRODIGAL_SON_SUN'):i(5); end
     t1:i(3)
     t2 = Date:new(t1:ymd()):i(3)
-    if(dd>=t1 and dd<=t2) then result = GET_DATEOBJ(year, 'CHEESE_TUE') end
-    t1 = GET_DATEOBJ(year, 'DREAD_JUDGEMENT_SUN')
-    t2 = GET_DATEOBJ(year, 'CHEESE_MON')
-    if(dd>=t1 and dd<=t2) then result = GET_DATEOBJ(year, 'CHEESE_THU') end
-    t1 = GET_DATEOBJ(year, 'CHEESE_TUE')
-    t2 = GET_DATEOBJ(year, 'CHEESE_WED')
-    if(dd>=t1 and dd<=t2) then result = GET_DATEOBJ(year, 'CHEESE_SAT') end
-    t1 = GET_DATEOBJ(year, 'CHEESE_THU')
-    t2 = GET_DATEOBJ(year, 'CHEESE_SAT')
+    if(dd>=t1 and dd<=t2) then result = days:get_as_obj(year, 'CHEESE_TUE') end
+    t1 = days:get_as_obj(year, 'DREAD_JUDGEMENT_SUN')
+    t2 = days:get_as_obj(year, 'CHEESE_MON')
+    if(dd>=t1 and dd<=t2) then result = days:get_as_obj(year, 'CHEESE_THU') end
+    t1 = days:get_as_obj(year, 'CHEESE_TUE')
+    t2 = days:get_as_obj(year, 'CHEESE_WED')
+    if(dd>=t1 and dd<=t2) then result = days:get_as_obj(year, 'CHEESE_SAT') end
+    t1 = days:get_as_obj(year, 'CHEESE_THU')
+    t2 = days:get_as_obj(year, 'CHEESE_SAT')
     if(dd>=t1 and dd<=t2) then result = forgiveness end
-    if(result == GET_DATEOBJ(year, 'MEMORIAL_SAT')) then result:d() end
+    if(result == days:get_as_obj(year, 'MEMORIAL_SAT')) then result:d() end
     return result:md()
   end
 }
@@ -1371,7 +1349,7 @@ CREATE_DAYS_ENTRY {
         result[#result+1] = v
       end
     end
-    local d = GET_DATEOBJ(year, 'GOD_MEETING'):i(1)
+    local d = days:get_as_obj(year, 'GOD_MEETING'):i(1)
     local endof_god_meeting = Date:new(year, end_m, end_d)
     while d < endof_god_meeting do
       add(d:md())
@@ -1387,11 +1365,11 @@ CREATE_DAYS_ENTRY {
   keys = { 'JOHN_BAPTIST_HEAD_DISCOVERY_1_2', 'IOAN_HEAD_FINDING_12', 'IOANN_HEAD_FINDING_12' },
   calc = function(year)
     local result = Date:new(year,2,24)
-    local d1 = GET_DATEOBJ(year, 'CHEESE_WED')
-    local d2 = GET_DATEOBJ(year, 'CHEESE_FRI')
-    local d3 = GET_DATEOBJ(year, 'MEMORIAL_SAT')
-    local d4 = GET_DATEOBJ(year, 'LENT_BEGIN')
-    local d5 = GET_DATEOBJ(year, 'LENT_SAT1')
+    local d1 = days:get_as_obj(year, 'CHEESE_WED')
+    local d2 = days:get_as_obj(year, 'CHEESE_FRI')
+    local d3 = days:get_as_obj(year, 'MEMORIAL_SAT')
+    local d4 = days:get_as_obj(year, 'LENT_BEGIN')
+    local d5 = days:get_as_obj(year, 'LENT_SAT1')
     if result==d1 or result==d2 or result==d3 or result==d4 then result:d() end
     if result>d4 and result<d5 then result = d5 end
     return result:md()
@@ -1403,10 +1381,10 @@ CREATE_DAYS_ENTRY {
   keys = { 'JOHN_BAPTIST_HEAD_DISCOVERY_3', 'IOAN_HEAD_FINDING_3', 'IOANN_HEAD_FINDING_3' },
   calc = function(year)
     local result = Date:new(year,5,25)
-    local trinity_sat = GET_DATEOBJ(year, 'TRINITY_SAT')
-    local holy_spirit_day = GET_DATEOBJ(year, 'HOLY_SPIRIT_DAY')
-    local all_saints = GET_DATEOBJ(year, 'ALL_SAINTS')
-    local pentecost = GET_DATEOBJ(year, 'PENTECOST')
+    local trinity_sat = days:get_as_obj(year, 'TRINITY_SAT')
+    local holy_spirit_day = days:get_as_obj(year, 'HOLY_SPIRIT_DAY')
+    local all_saints = days:get_as_obj(year, 'ALL_SAINTS')
+    local pentecost = days:get_as_obj(year, 'PENTECOST')
     if( result==all_saints or result==trinity_sat ) then result.day = 23
     elseif( result==holy_spirit_day ) then result.day = 26
     elseif( result==pentecost ) then result.day = 22 end
@@ -1419,11 +1397,11 @@ CREATE_DAYS_ENTRY {
   keys = { 'HOLY_FORTY_MARTYRS_OF_SEBASTE', 'MARTYRS_40_SEBASTE', 'MARTYRS_40' },
   calc = function(year)
     local result = Date:new(year,3,9)
-    local akafist_sat = GET_DATEOBJ(year, 'AKAFIST_SAT')
-    local lent_week4_wed = GET_DATEOBJ(year, 'LENT_WEEK4_WED')
-    local lent_week5_thu = GET_DATEOBJ(year, 'LENT_WEEK5_THU')
-    local forgiveness = GET_DATEOBJ(year, 'FORGIVENESS')
-    local lent_sat1 = GET_DATEOBJ(year, 'LENT_SAT1')
+    local akafist_sat = days:get_as_obj(year, 'AKAFIST_SAT')
+    local lent_week4_wed = days:get_as_obj(year, 'LENT_WEEK4_WED')
+    local lent_week5_thu = days:get_as_obj(year, 'LENT_WEEK5_THU')
+    local forgiveness = days:get_as_obj(year, 'FORGIVENESS')
+    local lent_sat1 = days:get_as_obj(year, 'LENT_SAT1')
     if result == lent_week4_wed then result:d()
     elseif result == lent_week5_thu then result:d(2)
     elseif result == akafist_sat then result:i()
@@ -1437,11 +1415,11 @@ CREATE_DAYS_ENTRY {
   keys = { 'FOREFEAST_GOD_MOTHER_ANNUNCIATION', 'FOREFEAST_ANNUNCIATION' },
   calc = function(year)
     local result = Date:new(year,3,25)
-    if result < GET_DATEOBJ(year, 'GREAT_MON') then
+    if result < days:get_as_obj(year, 'GREAT_MON') then
       result.day = 24
-      if result == GET_DATEOBJ(year, 'LAZAR_SAT') then result.day = 22
-      elseif result == GET_DATEOBJ(year, 'LENT_WEEK5_THU') or
-             result == GET_DATEOBJ(year, 'LENT_WEEK5_TUE') then result.day = 23 end
+      if result == days:get_as_obj(year, 'LAZAR_SAT') then result.day = 22
+      elseif result == days:get_as_obj(year, 'LENT_WEEK5_THU') or
+             result == days:get_as_obj(year, 'LENT_WEEK5_TUE') then result.day = 23 end
       return result:md()
     end
     return 0,0
@@ -1453,7 +1431,7 @@ CREATE_DAYS_ENTRY {
   keys = { 'ENDOF_GOD_MOTHER_ANNUNCIATION', 'ENDOF_ANNUNCIATION' },
   calc = function(year)
     local result = Date:new(year,3,26)
-    if result < GET_DATEOBJ(year, 'LAZAR_SAT') then return result:md()
+    if result < days:get_as_obj(year, 'LAZAR_SAT') then return result:md()
     else return 0,0 end
   end
 }
@@ -1463,8 +1441,8 @@ CREATE_DAYS_ENTRY {
   keys = { 'HOLY_GREAT_MARTYR_GEORGE', 'MARTYR_GEORG' },
   calc = function(year)
     local result = Date:new(year,4,23)
-    local great_thu = GET_DATEOBJ(year, 'GREAT_THU')
-    local bright_mon = GET_DATEOBJ(year, 'BRIGHT_MON')
+    local great_thu = days:get_as_obj(year, 'GREAT_THU')
+    local bright_mon = days:get_as_obj(year, 'BRIGHT_MON')
     if result > great_thu and result < bright_mon then result = bright_mon end
     return result:md()
   end
@@ -1486,9 +1464,9 @@ CREATE_DAYS_ENTRY {
   desc = "Двунадесятый переходящий праздник",
   keys = { 'MOVEABLE_FEAST', 'MOVE_FEAST' },
   calc = function(year)
-    local palm_sun = GET_DATEOBJ(year, 'PALM_SUN')
-    local ascension = GET_DATEOBJ(year, 'ASCENSION')
-    local pentecost = GET_DATEOBJ(year, 'PENTECOST')
+    local palm_sun = days:get_as_obj(year, 'PALM_SUN')
+    local ascension = days:get_as_obj(year, 'ASCENSION')
+    local pentecost = days:get_as_obj(year, 'PENTECOST')
     local result =
     {
       palm_sun.month, palm_sun.day,
@@ -1503,7 +1481,7 @@ CREATE_DAYS_ENTRY {
   desc = "Двунадесятый непереходящий праздник",
   keys = { 'IMMOVEABLE_FEAST', 'IMMOVE_FEAST' },
   calc = function(year)
-    local god_meeting = GET_DATEOBJ(year, 'GOD_MEETING')
+    local god_meeting = days:get_as_obj(year, 'GOD_MEETING')
     local result =
     {
       1, 6,
@@ -1546,8 +1524,8 @@ CREATE_DAYS_ENTRY {
         result[#result+1] = v
       end
     end
-    local date = GET_DATEOBJ(year, 'LENT_BEGIN')
-    local pasha = GET_DATEOBJ(year, 'PASHA')
+    local date = days:get_as_obj(year, 'LENT_BEGIN')
+    local pasha = days:get_as_obj(year, 'PASHA')
     while date < pasha do
       add(date:md())
       date:i()
@@ -1566,7 +1544,7 @@ CREATE_DAYS_ENTRY {
         result[#result+1] = v
       end
     end
-    local date = GET_DATEOBJ(year, 'ALL_SAINTS'):i()
+    local date = days:get_as_obj(year, 'ALL_SAINTS'):i()
     local sentinel = Date:new(year,6,29)
     while date < sentinel do
       add(date:md())
@@ -1626,8 +1604,8 @@ CREATE_DAYS_ENTRY {
         result[#result+1] = v
       end
     end
-    local date = GET_DATEOBJ(year, 'PASHA')
-    local sentinel = GET_DATEOBJ(year, 'ANTIPASHA')
+    local date = days:get_as_obj(year, 'PASHA')
+    local sentinel = days:get_as_obj(year, 'ANTIPASHA')
     while date < sentinel do
       add(date:md())
       date:i()
@@ -1671,8 +1649,8 @@ CREATE_DAYS_ENTRY {
         result[#result+1] = v
       end
     end
-    local date = GET_DATEOBJ(year, 'PENTECOST')
-    local sentinel = GET_DATEOBJ(year, 'ALL_SAINTS')
+    local date = days:get_as_obj(year, 'PENTECOST')
+    local sentinel = days:get_as_obj(year, 'ALL_SAINTS')
     while date < sentinel do
       add(date:md())
       date:i()
@@ -1691,8 +1669,8 @@ CREATE_DAYS_ENTRY {
         result[#result+1] = v
       end
     end
-    local date = GET_DATEOBJ(year, 'CHEESE_MON')
-    local sentinel = GET_DATEOBJ(year, 'LENT_BEGIN')
+    local date = days:get_as_obj(year, 'CHEESE_MON')
+    local sentinel = days:get_as_obj(year, 'LENT_BEGIN')
     while date < sentinel do
       add(date:md())
       date:i()
@@ -1711,8 +1689,8 @@ CREATE_DAYS_ENTRY {
         result[#result+1] = v
       end
     end
-    local date = GET_DATEOBJ(year, 'PUBLICAN_PHARISEE_SUN')
-    local sentinel = GET_DATEOBJ(year, 'PUBLICAN_PHARISEE_SUN'):i(7)
+    local date = days:get_as_obj(year, 'PUBLICAN_PHARISEE_SUN')
+    local sentinel = days:get_as_obj(year, 'PUBLICAN_PHARISEE_SUN'):i(7)
     while date < sentinel do
       add(date:md())
       date:i()
@@ -1724,13 +1702,13 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Акафистная Дионисиатская (Мироточивая)»",
   keys = { 'MARIAN_ICON_AKATHISTDIONYSIATA' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN4'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN4'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Аз есмь с вами, и никтоже на вы (Леуши́нская)»",
   keys = { 'MARIAN_ICON_AZYESMSAMILEUSHINSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN4'):i(6):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN4'):i(6):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -1746,91 +1724,91 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Дубенская (Красногорская)»",
   keys = { 'MARIAN_ICON_DUBENSKAYAKRASNOGORSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN4_AFTER_EASTER'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN4_AFTER_EASTER'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Моздокская (Иверская)»",
   keys = { 'MARIAN_ICON_MOZDOKSKAYAIVERSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN4_AFTER_EASTER'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN4_AFTER_EASTER'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Дектоурская (Доктоурская)»",
   keys = { 'MARIAN_ICON_DOKTOURSKAYA', 'MARIAN_ICON_DEKTOURSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Избавление От Бед Страждущих»",
   keys = { 'MARIAN_ICON_IZBAVLENIEOTBED', 'MARIAN_ICON_DELIVERANCEFROMAFFLICTIONS' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Нерушимая Стена»",
   keys = { 'MARIAN_ICON_UNBREAKABLEWALL' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Умягчение Злых Сердец»",
   keys = { 'MARIAN_ICON_SOFTENINGOFEVILHEARTS' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Живоносный Источник»",
   keys = { 'MARIAN_ICON_LIFEGIVINGSPRING' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Межеричская (Жизнеподательница)»",
   keys = { 'MARIAN_ICON_ZHIZNEPODATELNITSA', 'MARIAN_ICON_MEZHIRICHSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN6_AFTER_EASTER'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN6_AFTER_EASTER'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Зна́мение Курская-Коренная»",
   keys = { 'MARIAN_ICON_KURSKROOTSIGN' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN1_AFTER_PENTECOST'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN1_AFTER_PENTECOST'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Табынская»",
   keys = { 'MARIAN_ICON_TABYNSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN1_AFTER_PENTECOST'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN1_AFTER_PENTECOST'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Иверская»",
   keys = { 'MARIAN_ICON_IVERSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Одигитрия Шуйская»",
   keys = { 'MARIAN_ICON_HODEGETRIASHUYSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Кипрская (Стромынская)»",
   keys = { 'MARIAN_ICON_CYPRUSSTROMYNSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'CHEESE_SUN'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'CHEESE_SUN'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Кипрская»",
   keys = { 'MARIAN_ICON_CYPRUS' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Тупичевская»",
   keys = { 'MARIAN_ICON_TUPICHEVSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(1):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(1):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -1848,37 +1826,37 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Марьиногорская»",
   keys = { 'MARIAN_ICON_MARYINOGORSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN1_AFTER_PENTECOST'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN1_AFTER_PENTECOST'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Споручница грешных Корецкая»",
   keys = { 'MARIAN_ICON_SURETYOFSINNERSKORETSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'PENTECOST_SUN'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'PENTECOST_SUN'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Умиление Псковско-Печерская»",
   keys = { 'MARIAN_ICON_TENDERNESSPSKOVPECHERSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN6_AFTER_EASTER'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN6_AFTER_EASTER'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Челнская»",
   keys = { 'MARIAN_ICON_CHELNSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN6_AFTER_EASTER'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN6_AFTER_EASTER'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "иконы Божией Матери «Касперовская»",
   keys = { 'MARIAN_ICON_KASPEROVSKAYA' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Прп. Варлаа́ма Ху́тынского",
   keys = { 'PREP_VARLAAM_HUT' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN1_AFTER_PENTECOST'):i(5):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN1_AFTER_PENTECOST'):i(5):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -1890,61 +1868,61 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Прп. Пахомия Кенского",
   keys = { 'PREP_PAHOMIY_KENSK' },
-  calc = function(year) return GET_DATEOBJ(year, 'SAT_AFTER_THEOPHANY'):md() end
+  calc = function(year) return days:get_as_obj(year, 'SAT_AFTER_THEOPHANY'):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Прп. Шио Мгвимского (Груз.)",
   keys = { 'PREP_SHIO_MGVIM' },
-  calc = function(year) return GET_DATEOBJ(year, 'CHEESE_THU'):md() end
+  calc = function(year) return days:get_as_obj(year, 'CHEESE_THU'):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Мчч. Христодула и Анастасии Патрских, убиенных в Ахаии",
   keys = { 'MUCH_HRISTODUL_ANASTASIA_PATR' },
-  calc = function(year) return GET_DATEOBJ(year, 'PASHA'):i(2):md() end
+  calc = function(year) return days:get_as_obj(year, 'PASHA'):i(2):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Прав. Иосифа Аримафейского и Никодима",
   keys = { 'PRAV_IOSIF_NIKODIM' },
-  calc = function(year) return GET_DATEOBJ(year, 'ANTIPASHA'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'ANTIPASHA'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Блгв. Тамары, царицы Грузинской",
   keys = { 'BLAG_TAMARA' },
-  calc = function(year) return GET_DATEOBJ(year, 'ANTIPASHA'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'ANTIPASHA'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Перенесение мощей мч. Авраамия Болгарского",
   keys = { 'MUCH_AVRAAMIY_BOLG' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_EASTER'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_EASTER'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Прав. Тавифы",
   keys = { 'PRAV_TAVIFA' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_EASTER'):i(7):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_EASTER'):i(7):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Мучеников, в долине Ферейдан (Иран) от персов пострадавших (Груз.)",
   keys = { 'MUCH_FEREIDAN' },
-  calc = function(year) return GET_DATEOBJ(year, 'ASCENSION'):md() end
+  calc = function(year) return days:get_as_obj(year, 'ASCENSION'):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Прп. Додо Гареджийского (Груз.)",
   keys = { 'PREP_DODO_GARED' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN7_AFTER_EASTER'):i(3):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN7_AFTER_EASTER'):i(3):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Прп. Давида Гареджийского (Груз.)",
   keys = { 'PREP_DAVID_GARED' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN7_AFTER_EASTER'):i(4):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN7_AFTER_EASTER'):i(4):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -1956,7 +1934,7 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Прпп. Тихона, Василия и Никона Соколовских",
   keys = { 'PREP_TIHON_VASILIY_NIKON' },
-  calc = function(year) return GET_DATEOBJ(year, 'SVT_ARSENIY_TVER'):md() end
+  calc = function(year) return days:get_as_obj(year, 'SVT_ARSENIY_TVER'):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -1986,7 +1964,7 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Собор Тверских святых",
   keys = { 'SOBOR_TVER' },
-  calc = function(year) return GET_DATEOBJ(year, 'SVT_ARSENIY_TVER'):md() end
+  calc = function(year) return days:get_as_obj(year, 'SVT_ARSENIY_TVER'):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -1998,7 +1976,7 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Преподобномучеников отцов Давидо-Гареджийских (Груз.)",
   keys = { 'SOBOR_DAVID_GARED' },
-  calc = function(year) return GET_DATEOBJ(year, 'BRIGHT_TUE'):md() end
+  calc = function(year) return days:get_as_obj(year, 'BRIGHT_TUE'):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -2010,49 +1988,49 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Собор всех преподобных и Богоносных отцов, во Святой Горе Афонской просиявших",
   keys = { 'SOBOR_PREP_AFON' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN2_AFTER_PENTECOST'):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN2_AFTER_PENTECOST'):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Собор Белорусских святых",
   keys = { 'SOBOR_BELRUS' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_PENTECOST'):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_PENTECOST'):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Собор Вологодских святых",
   keys = { 'SOBOR_VOLOGD' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_PENTECOST'):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_PENTECOST'):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Собор Новгородских святых",
   keys = { 'SOBOR_NOVGOROD' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_PENTECOST'):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_PENTECOST'):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Собор Псковских святых",
   keys = { 'SOBOR_PSKOV' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_PENTECOST'):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_PENTECOST'):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Собор святых Санкт-Петербургской митрополии",
   keys = { 'SOBOR_PITER' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_PENTECOST'):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_PENTECOST'):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Собор святых Удмуртской земли",
   keys = { 'SOBOR_UDMURT' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_PENTECOST'):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_PENTECOST'):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Собор всех святых, в земле Волгоградской просиявших",
   keys = { 'SOBOR_VOLGOGRAD' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN3_AFTER_PENTECOST'):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN3_AFTER_PENTECOST'):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -2105,7 +2083,7 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Собор новомучеников, в Бутове пострадавших",
   keys = { 'SOBOR_BUTOV' },
-  calc = function(year) return GET_DATEOBJ(year, 'WEEK4_AFTER_EASTER_SAT'):md() end
+  calc = function(year) return days:get_as_obj(year, 'WEEK4_AFTER_EASTER_SAT'):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -2129,13 +2107,13 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Собор преподобных отцов Псково-Печерских",
   keys = { 'SOBOR_PREP_PSKOVOPECH' },
-  calc = function(year) return GET_DATEOBJ(year, 'SUN4_AFTER_PENTECOST'):md() end
+  calc = function(year) return days:get_as_obj(year, 'SUN4_AFTER_PENTECOST'):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Собор преподобных отцов, на Богошественной Горе Синай подвизавшихся",
   keys = { 'SOBOR_PREP_SINAY' },
-  calc = function(year) return GET_DATEOBJ(year, 'BRIGHT_WED'):md() end
+  calc = function(year) return days:get_as_obj(year, 'BRIGHT_WED'):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -2147,13 +2125,13 @@ CREATE_DAYS_ENTRY {
 CREATE_DAYS_ENTRY {
   desc = "Собор всех преподобных отцов, в подвиге просиявших",
   keys = { 'SOBOR_ALL_PREP' },
-  calc = function(year) return GET_DATEOBJ(year, 'CHEESE_SAT'):md() end
+  calc = function(year) return days:get_as_obj(year, 'CHEESE_SAT'):md() end
 }
 
 CREATE_DAYS_ENTRY {
   desc = "Собор всех преподобных отцов Киево-Печерских",
   keys = { 'SOBOR_PREP_KIEVOPECH' },
-  calc = function(year) return GET_DATEOBJ(year, 'LENT_SUN2'):md() end
+  calc = function(year) return days:get_as_obj(year, 'LENT_SUN2'):md() end
 }
 
 CREATE_DAYS_ENTRY {
@@ -2186,22 +2164,73 @@ CREATE_DAYS_ENTRY {
   end
 }
 
--- таблицы для индексирования ключей
-local days_first_keys_str = {}
-local days_first_keys_int = {}
--- fill days_first_keys_str & days_first_keys_int tables
-for k,v in iterator_by_firstkeys_of_days_table() do
-  days_first_keys_str[#days_first_keys_str+1] = k
-  days_first_keys_int[k] = #days_first_keys_str
+-- извлечение из таблицы значений методом 'calc'
+function days:get(year, key)
+  if type(key)~='string' or self[key]==nil then
+    error"days:get function error"
+  end
+  return self[key]["calc"](year)
 end
 
--- таблица для индексирования и быстрого поиска дат
-local ymd = {}
-setmetatable(ymd, {
+-- извлечение из таблицы значений в виде объектов класса Date
+function days:get_as_obj(year, key)
+  local result = {}
+  local t = { self:get(year, key) }
+  for i = 1, #t, 2 do
+    if t[i] and t[i+1] and t[i] > 0 and t[i+1] > 0 then
+      result[#result + 1] = Date:new(year, t[i], t[i+1])
+    end
+  end
+  return table.unpack(result)
+end
+
+-- итератор по ключам таблицы days
+function days:iterator_by_firstkeys()
+  local a = {}
+  for k,v in pairs(self) do
+    if type(v) == 'table' and rawget(v, 'calc') ~= nil then
+      a[#a + 1] = k
+    end
+  end
+  table.sort(a, function(x, y) return self[x].index < self[y].index end)
+  local i = 0
+  return function()
+    i = i + 1
+    if i == 1 then return a[i], self[a[i]] end
+    if not a[i] then return nil,nil end
+    while self[a[i]].desc == self[a[i-1]].desc do i = i + 1 end
+    return a[i], self[a[i]]
+  end
+end
+
+-- итератор по алиасам ключей таблицы days
+function days:iterator_by_aliaskeys()
+  local t = {}
+  for n in self:iterator_by_firstkeys() do t[n] = true end
+  local a = {}
+  for k,v in pairs(self) do
+    if not t[k] and type(v) == 'table' and rawget(v, 'calc') ~= nil then
+      a[#a + 1] = k
+    end
+  end
+  table.sort(a, function(x, y) return self[x].index < self[y].index end)
+  local i = 0
+  return function()
+    i = i + 1
+    return a[i], self[a[i]]
+  end
+end
+
+-- индексированиe для быстрого поиска дат
+days.ymd = setmetatable({}, {
   __index = (function()
     local initialized = false
     return function(tbl, key)
       if not initialized then
+        local days_first_keys_str = {}
+        for k,v in days:iterator_by_firstkeys() do
+          days_first_keys_str[#days_first_keys_str+1] = k
+        end
         for y = 1, INDICTION_LENGTH do
           for p = 1, #days_first_keys_str do
             local dates = { days[days_first_keys_str[p]].calc(y) }
@@ -2225,6 +2254,24 @@ setmetatable(ymd, {
   end)()
 })
 
+--
+local alias_to_key_cache = {}
+local alias_to_key_initialized = false
+function days:alias_to_key(param)
+  if not alias_to_key_initialized then
+    local key_by_desc = {}
+    for k,v in self:iterator_by_firstkeys() do
+      alias_to_key_cache[k] = k
+      key_by_desc[v.desc] = k
+    end
+    for k,v in self:iterator_by_aliaskeys() do
+      alias_to_key_cache[k] = key_by_desc[v.desc]
+    end
+    alias_to_key_initialized = true
+  end
+  return alias_to_key_cache[param]
+end
+
 --#######################################################################--
 --#####                'liturgy_day_evangelie' table                #####--
 --#######################################################################--
@@ -2234,8 +2281,7 @@ local liturgy_day_evangelie = {}
     Инварианты:
       >  'liturgy_day_evangelie' - ассоциативный массив таблиц, строковые ключи
          уникальны и определяют одну запись из приложения богослужебного евангелия
-      >  Ключи должны быть 2-х видов: 1) соответствовать первым из списка ключам
-         таблицы 'days' (или элементам массива 'days_first_keys_str');
+      >  Ключи должны быть 2-х видов: 1) соответствовать ключам таблицы 'days' или
          2) соответствовать шаблону '(%d%d)(%d)' где первое вхождение это
          номер по пятидесятнице, второе - день недели (0 - вс, 1 - пн, 2 - вт ...)
       >  поле 'book_index' элемента массива должно содержать порядковый номер
@@ -2246,7 +2292,7 @@ local liturgy_day_evangelie = {}
          соответствующего зачала в виде строки
 --]]
 
--- добавление новой записи в таблицу
+-- ф-ция добавления новой записи в таблицу
 local function CREATE_LITURGY_DAY_EVANGELIE_ENTRY (t)
   if type(t) ~= 'table' or
      type(t.book_index) ~= 'number' or
@@ -2267,6 +2313,7 @@ local function CREATE_LITURGY_DAY_EVANGELIE_ENTRY (t)
   end
 end
 
+-- заполнение таблицы
 CREATE_LITURGY_DAY_EVANGELIE_ENTRY {
   days_key = 'EASTER',
   book_index = 4,
@@ -4737,6 +4784,30 @@ CREATE_LITURGY_DAY_EVANGELIE_ENTRY {
   comment = 'Мф., 16 зач., VI, 1–13.'
 }
 
+-- извлечение из таблицы значений
+function liturgy_day_evangelie:get(...)
+  local argc = select("#", ...)
+  if argc == 2 and math.type(select(1, ...)) == 'integer' and math.type(select(2, ...)) == 'integer' then
+    local n_after_pentecost = select(1, ...)
+    local weekday = select(2, ...)
+    if weekday < 0 or weekday > 6 or n_after_pentecost < 0 then
+      error"function 'liturgy_day_evangelie:get' error"
+    end
+    local t = self[ string.format("%.2d%d", n_after_pentecost, weekday) ]
+    if t then return t.book_index, t.zachalo, t.comment end
+    return nil
+  else
+    for i = 1, argc do
+      local arg = select(i, ...)
+      if type(arg) == 'string' then
+        local t = self[ days:alias_to_key(arg) ]
+        if t then return t.book_index, t.zachalo, t.comment end
+      end
+    end
+  end
+  return nil
+end
+
 --#######################################################################--
 --######################   user API functions   #########################--
 --#######################################################################--
@@ -4802,7 +4873,7 @@ local function find_properties(year, month, day)
   if not check_ymd(year, month, day) then
     error"find_properties: invalid 'year, month, day' values"
   end
-  local t = ymd[ string.format("%.3d%.2d%.2d", year, month, day) ]
+  local t = days.ymd[ string.format("%.3d%.2d%.2d", year, month, day) ]
   if t then return table.unpack(t) end
   return nil
 end
@@ -4849,11 +4920,11 @@ end
 -- воскресных дней: номер недели, для будней: номер седмицы.
 local function n_after_pentecost(year, month, day)
   local d = Date:new(year, month, day)
-  local pentecost = GET_DATEOBJ(year, 'PENTECOST')
+  local pentecost = days:get_as_obj(year, 'PENTECOST')
   if d == pentecost then return 0 end
   if d < pentecost then
     local prev_year = year - 1
-    pentecost = GET_DATEOBJ(prev_year < 1 and INDICTION_LENGTH or prev_year, 'PENTECOST')
+    pentecost = days:get_as_obj(prev_year < 1 and INDICTION_LENGTH or prev_year, 'PENTECOST')
     local days = d:cjdn() - pentecost:cjdn()
     if year == 1 then -- Переход через границу 532
       days = days + 194313 -- дней в полном 532-летнем цикле: 532 * 365 + 532 / 4
@@ -4873,9 +4944,9 @@ local function readings_indent(year)
   if not check_y(year) then
     error"readings_indent: invalid year value"
   end
-  local sun_after_exaltation = GET_DATEOBJ(year, 'SUN_AFTER_EXALTATION')
-  local sun_after_baptism = GET_DATEOBJ(year, 'SUN_AFTER_BAPTISM')
-  local publican_pharisee_sun = GET_DATEOBJ(year, 'PUBLICAN_PHARISEE_SUN')
+  local sun_after_exaltation = days:get_as_obj(year, 'SUN_AFTER_EXALTATION')
+  local sun_after_baptism = days:get_as_obj(year, 'SUN_AFTER_BAPTISM')
+  local publican_pharisee_sun = days:get_as_obj(year, 'PUBLICAN_PHARISEE_SUN')
   local baptism_weekday = Date:new(year, 1, 6):wd()
   local result_autumn = 17 - n_after_pentecost( sun_after_exaltation:ymd() )
   local result_winter = 0 -- алгоритм взят из "А.Кашкин - стр.126"
@@ -4885,7 +4956,7 @@ local function readings_indent(year)
     end
     if sun_after_baptism ~= publican_pharisee_sun then
       if baptism_weekday==0 or baptism_weekday==1 then result_winter = result_winter - 1 end
-      local d = GET_DATEOBJ(year, 'SUN_AFTER_BAPTISM')
+      local d = days:get_as_obj(year, 'SUN_AFTER_BAPTISM')
       while d ~= publican_pharisee_sun do
         result_winter = result_winter - 1
         d:i(7)
@@ -4893,6 +4964,115 @@ local function readings_indent(year)
     end
   end
   return result_winter, result_autumn
+end
+
+--
+local function find_day_evangelie(year, month, day, ignore_indents)
+  if ignore_indents == nil then
+    ignore_indents = false
+  else
+    if ignore_indents ~= false then ignore_indents = true end
+  end
+  local weekdays_count_in_period = function(days, start_weekday, target_weekday)
+    local offset = (target_weekday - start_weekday) % 7
+    return math.floor(days / 7) + (days % 7 > offset and 1 or 0)
+  end
+  local date = Date:new(year, month, day)
+  local date_wd = date:wd()
+  local forgiveness_sun = days:get_as_obj(year, 'FORGIVENESS_SUN')
+  local pentecost_sun = days:get_as_obj(year, 'PENTECOST_SUN')
+  if ignore_indents then
+    if date > forgiveness_sun and date < pentecost_sun then
+      return liturgy_day_evangelie:get( find_properties(year, month, day) )
+    end
+    return liturgy_day_evangelie:get( n_after_pentecost(year, month, day), date_wd )
+  end
+  local publican_pharisee_sun = days:get_as_obj(year, 'PUBLICAN_PHARISEE_SUN')
+  local end_of_stable_period = days:get_as_obj(year, 'SUN_AFTER_EXALTATION'):d(14)
+  if date < publican_pharisee_sun then
+    local indent = readings_indent(year)
+    local prev_year = year - 1
+    if prev_year < 1 then prev_year = INDICTION_LENGTH end
+    local winter_indent_start_date = Date:new(prev_year, 12, 31) -- false value
+    if indent ~= 0 then
+      local baptism_wd = Date:new(year, 1, 6):wd()
+      if baptism_wd == 0 or baptism_wd == 1 then
+        winter_indent_start_date = Date:new(year, 1, 7)
+      else
+        winter_indent_start_date = days:get_as_obj(year, 'SUN_AFTER_BAPTISM'):i(1)
+      end
+    end
+    if indent == 0 or date < winter_indent_start_date then
+      local __, a_indent = readings_indent(prev_year)
+      local k = - a_indent
+      return liturgy_day_evangelie:get( n_after_pentecost(year, month, day) - k, date_wd )
+    else -- w_indent ~= 0 and date >= winter_indent_start_date and date < publican_pharisee_sun
+      local days_count = date:days_since_year_start() - winter_indent_start_date:days_since_year_start()
+      local addition_week_n = weekdays_count_in_period(days_count, winter_indent_start_date:wd(), 0) + 1
+      if date_wd == 0 then
+        local numbers = { 30, 31, 17, 32 }
+        if indent == -4 then
+          numbers = { 30, 31, 32 }
+        elseif indent == -3 then
+          numbers = { 31, 32 }
+        elseif indent == -2 then
+          numbers = { 32 }
+        end
+        return liturgy_day_evangelie:get( numbers[addition_week_n], date_wd )
+      else
+        local numbers = { 30, 31, 17, 32, 33 } -- номера добавочных седмиц
+        if indent == -4 then                   -- соответствуют оф. календарю МПРПЦ
+          numbers = { 30, 31, 32, 33 }
+        elseif indent == -3 then
+          numbers = { 31, 32, 33 }
+        elseif indent == -2 then
+          numbers = { 32, 33 }
+        elseif indent == -1 then
+          numbers = { 33 }
+        end
+        return liturgy_day_evangelie:get( numbers[addition_week_n], date_wd )
+      end
+    end
+  elseif date >= publican_pharisee_sun and date <= end_of_stable_period then
+    local prodigal_son_sun = days:get_as_obj(year, 'PRODIGAL_SON_SUN')
+    local dread_judgement_sun = days:get_as_obj(year, 'DREAD_JUDGEMENT_SUN')
+    if date == publican_pharisee_sun then
+      return liturgy_day_evangelie:get( 33, date_wd )
+    elseif date > publican_pharisee_sun and date <= prodigal_son_sun then
+      return liturgy_day_evangelie:get( 34, date_wd )
+    elseif date > prodigal_son_sun and date <= dread_judgement_sun then
+      return liturgy_day_evangelie:get( 35, date_wd )
+    elseif date > dread_judgement_sun and date <= forgiveness_sun then
+      return liturgy_day_evangelie:get( 36, date_wd )
+    elseif date > forgiveness_sun and date < pentecost_sun then
+      return liturgy_day_evangelie:get( find_properties(year, month, day) )
+    else -- 'date >= pentecost_sun and date <= end_of_stable_period'
+      return liturgy_day_evangelie:get( n_after_pentecost(year, month, day), date_wd )
+    end
+  else -- 'date > end_of_stable_period'
+    local numbers = { 10, 11 }
+    local sun_after_exaltation = days:get_as_obj(year, 'SUN_AFTER_EXALTATION')
+    local __, indent = readings_indent(year)
+    if indent == 0 or (indent > 0 and date <= sun_after_exaltation) then
+      return liturgy_day_evangelie:get( n_after_pentecost(year, month, day), date_wd )
+    end
+    local sun_after_exaltation_d7 = days:get_as_obj(year, 'SUN_AFTER_EXALTATION'):d(7)
+    if date <= sun_after_exaltation_d7 and indent == -2 then
+      return liturgy_day_evangelie:get( numbers[1], date_wd )
+    end
+    if date <= sun_after_exaltation and indent < 0 then
+      return liturgy_day_evangelie:get( numbers[2], date_wd )
+    end
+    local k = - indent
+    return liturgy_day_evangelie:get( n_after_pentecost(year, month, day) - k, date_wd )
+  end
+  return nil
+end
+
+--
+local function find_day_apostol(year, month, day, ignore_indents)
+  -- TODO
+  return nil
 end
 
 -- таблица экспорта из модуля
@@ -4912,12 +5092,9 @@ return {
   n_after_pentecost                      = n_after_pentecost,
   readings_indent                        = readings_indent,
   find_day_evangelie                     = find_day_evangelie,
+  find_day_apostol                       = find_day_apostol,
   to_year_number_in_fullindiction        = to_year_number_in_fullindiction,
-  iterator_by_firstkeys_of_days_table    = iterator_by_firstkeys_of_days_table,
 -- Tables
   days                                   = days,
-  days_first_keys_str                    = days_first_keys_str,
-  days_first_keys_int                    = days_first_keys_int,
-  ymd                                    = ymd,
   liturgy_day_evangelie                  = liturgy_day_evangelie,
 }

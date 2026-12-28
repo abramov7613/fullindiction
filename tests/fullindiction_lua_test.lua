@@ -176,12 +176,16 @@ do -- test function 'find_date'
   local file, err = io.open('find_date_test.txt', "r")
   if not file then error(errmsg .. ": Не удалось открыть файл: " .. err) end
   local lineN = 0
+  local days_first_keys_str = {}
+  for k,v in fi.days:iterator_by_firstkeys() do
+    days_first_keys_str[#days_first_keys_str+1] = k
+  end
   for line in file:lines() do
     lineN = lineN + 1
     if line:match("^%s*#") then goto continue end
     local p1, p2, r1, r2 = line:match( "^%s*(%d+)%s+(%d+)%s+(%d+)%s+(%d+)%s*$" )
     if p1 and p2 and r1 and r2 then
-        local p2_str = fi.days_first_keys_str[tonumber(p2)+1]
+        local p2_str = days_first_keys_str[tonumber(p2)+1]
         assert(type(p2_str) == 'string', errmsg)
         local result1, result2 = fi.find_date(tonumber(p1), p2_str)
         assert(
@@ -312,3 +316,44 @@ do -- test function 'readings_indent'
   end
   file:close()
 end -- test function 'readings_indent'
+
+--[[
+do -- test function 'find_day_evangelie'
+  local errmsg = "function 'find_day_evangelie' error"
+  local function assert_error(func, message)
+    local ok = pcall(func)
+    if ok then
+        error(message or "expected error, but no error occurred", 2)
+    end
+  end
+  assert_error(function() fi.find_day_evangelie(0, 1, 1) end)
+  assert_error(function() fi.find_day_evangelie(533, 1, 1) end)
+  assert_error(function() fi.find_day_evangelie(-1, 1, 1) end)
+  assert_error(function() fi.find_day_evangelie(1.5, 1, 1) end)
+  assert_error(function() fi.find_day_evangelie(1, 0, 1) end)
+  assert_error(function() fi.find_day_evangelie(1, 13, 1) end)
+  assert_error(function() fi.find_day_evangelie(1, 1, 0) end)
+  assert_error(function() fi.find_day_evangelie(1, 1, 32) end)
+  assert_error(function() fi.find_day_evangelie(1, 2, 29) end)
+  local file, err = io.open('find_day_evangelie.txt', "r")
+  if not file then error(errmsg .. " : Не удалось открыть файл: " .. err) end
+  local lineN = 0
+  for line in file:lines() do
+    lineN = lineN + 1
+    if line:match("^%s*#") then goto continue end
+    local p1,p2,p3,r1,r2,r3 = line:match( "^%s*(%d+)%s+(%d+)%s+(%d+)%s+(%d+)%s+(%d+)%s+'([^']+)'%s*$" )
+    if p1 and p2 and p3 and r1 and r2 and r3 then
+        local result1, result2, result3 = fi.find_day_evangelie(tonumber(p1), tonumber(p2), tonumber(p3))
+        assert(
+          result1 == tonumber(r1) and result2 == tonumber(r2) and result3 == r3,
+          errmsg .. ", файл find_day_evangelie.txt, строка " .. lineN .. '\n' ..
+          result1 .. ' ' .. result2 .. ' ' .. result3
+        )
+    else
+        error(errmsg .. ", find_day_evangelie.txt: Ошибка формата строки " .. lineN)
+    end
+    ::continue::
+  end
+  file:close()
+end -- test function 'find_day_evangelie'
+]]
