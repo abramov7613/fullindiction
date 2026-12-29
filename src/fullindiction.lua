@@ -4923,8 +4923,8 @@ local function n_after_pentecost(year, month, day)
   local pentecost = days:get_as_obj(year, 'PENTECOST')
   if d == pentecost then return 0 end
   if d < pentecost then
-    local prev_year = year - 1
-    pentecost = days:get_as_obj(prev_year < 1 and INDICTION_LENGTH or prev_year, 'PENTECOST')
+    local prev_year = (year == 1) and INDICTION_LENGTH or (year - 1)
+    pentecost = days:get_as_obj(prev_year, 'PENTECOST')
     local days = d:cjdn() - pentecost:cjdn()
     if year == 1 then -- Переход через границу 532
       days = days + 194313 -- дней в полном 532-летнем цикле: 532 * 365 + 532 / 4
@@ -4991,8 +4991,7 @@ local function find_day_evangelie(year, month, day, ignore_indents)
   local end_of_stable_period = days:get_as_obj(year, 'SUN_AFTER_EXALTATION'):d(14)
   if date < publican_pharisee_sun then
     local indent = readings_indent(year)
-    local prev_year = year - 1
-    if prev_year < 1 then prev_year = INDICTION_LENGTH end
+    local prev_year = (year == 1) and INDICTION_LENGTH or (year - 1)
     local winter_indent_start_date = Date:new(prev_year, 12, 31) -- false value
     if indent ~= 0 then
       local baptism_wd = Date:new(year, 1, 6):wd()
@@ -5050,18 +5049,24 @@ local function find_day_evangelie(year, month, day, ignore_indents)
       return liturgy_day_evangelie:get( n_after_pentecost(year, month, day), date_wd )
     end
   else -- 'date > end_of_stable_period'
-    local numbers = { 10, 11 }
     local sun_after_exaltation = days:get_as_obj(year, 'SUN_AFTER_EXALTATION')
     local __, indent = readings_indent(year)
     if indent == 0 or (indent > 0 and date <= sun_after_exaltation) then
       return liturgy_day_evangelie:get( n_after_pentecost(year, month, day), date_wd )
     end
-    local sun_after_exaltation_d7 = days:get_as_obj(year, 'SUN_AFTER_EXALTATION'):d(7)
-    if date <= sun_after_exaltation_d7 and indent == -2 then
-      return liturgy_day_evangelie:get( numbers[1], date_wd )
-    end
-    if date <= sun_after_exaltation and indent < 0 then
-      return liturgy_day_evangelie:get( numbers[2], date_wd )
+    if indent < 0 and date <= sun_after_exaltation then
+      local numbers = { 10, 11 } -- номера добавочных седмиц соответствуют оф. кал. МПРПЦ
+      local sun_after_exaltation_d7 = days:get_as_obj(year, 'SUN_AFTER_EXALTATION'):d(7)
+      if date <= sun_after_exaltation_d7 then
+        if indent == -2 then
+          return liturgy_day_evangelie:get( numbers[1], date_wd )
+        else
+          return liturgy_day_evangelie:get( n_after_pentecost(year, month, day), date_wd )
+        end
+      end
+      if date > sun_after_exaltation_d7 and date <= sun_after_exaltation then
+        return liturgy_day_evangelie:get( numbers[2], date_wd )
+      end
     end
     local k = - indent
     return liturgy_day_evangelie:get( n_after_pentecost(year, month, day) - k, date_wd )
@@ -5096,5 +5101,4 @@ return {
   to_year_number_in_fullindiction        = to_year_number_in_fullindiction,
 -- Tables
   days                                   = days,
-  liturgy_day_evangelie                  = liturgy_day_evangelie,
 }
