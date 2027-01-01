@@ -317,7 +317,6 @@ do -- test function 'readings_indent'
   file:close()
 end -- test function 'readings_indent'
 
---[[
 do -- test function 'find_day_evangelie'
   local errmsg = "function 'find_day_evangelie' error"
   local function assert_error(func, message)
@@ -345,6 +344,10 @@ do -- test function 'find_day_evangelie'
     if p1 and p2 and p3 and r1 and r2 and r3 then
         local result1, result2, result3 = fi.find_day_evangelie(tonumber(p1), tonumber(p2), tonumber(p3))
         assert(
+          result1 and result2 and result3,
+          errmsg .. ", return nil value, файл find_day_evangelie.txt, строка " .. lineN
+        )
+        assert(
           result1 == tonumber(r1) and result2 == tonumber(r2) and result3 == r3,
           errmsg .. ", файл find_day_evangelie.txt, строка " .. lineN .. '\n' ..
           result1 .. ' ' .. result2 .. ' ' .. result3
@@ -356,4 +359,4 @@ do -- test function 'find_day_evangelie'
   end
   file:close()
 end -- test function 'find_day_evangelie'
-]]
+
